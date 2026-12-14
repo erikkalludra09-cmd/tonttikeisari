@@ -2,7 +2,9 @@
 
 Selaimessa pelattava kiinteistöpeli suomalaisilla kaupungeilla. Heitä noppaa, osta kaupunkeja, satamia ja laitoksia, kerää vuokria, rakenna taloja ja hotelleja, käy kauppaa ja osallistu huutokauppoihin.
 
-Koko peli on yksi tiedosto: `index.html`. Avaa se selaimessa, niin voit pelata. Asennuksia tai palvelinta ei tarvita.
+**Pelaa:** https://erikkalludra09-cmd.github.io/tonttikeisari/
+
+Koko peli on yksi tiedosto: `index.html`. Sen voi myös avata suoraan selaimessa. Asennuksia tai palvelinta ei tarvita.
 
 ## Ominaisuudet
 
