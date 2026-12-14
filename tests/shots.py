@@ -8,7 +8,7 @@ async def run(pg,scheme,w,h,tag):
     await pg.goto(URL); await pg.wait_for_timeout(400)
     if tag=='desk-light': await pg.screenshot(path=f'setup-{tag}.png')
     await pg.click('#go')
-    await pg.evaluate("()=>{TK.S.set.speed='testi'}")
+    await pg.evaluate("()=>{TK.S.set.speed='test'}")
     # play: human always buys and ends; until round 9
     for _ in range(400):
         await pg.wait_for_timeout(15)
@@ -19,7 +19,7 @@ async def run(pg,scheme,w,h,tag):
         elif k=='jail': await pg.evaluate("()=>TK.act('roll')")
         elif k=='auction': await pg.evaluate("()=>TK.act(null)")
         elif k=='debt': await pg.evaluate("()=>TK.act('pay')")
-    await pg.evaluate("()=>{TK.S.set.speed='normaali'}")
+    await pg.evaluate("()=>{TK.S.set.speed='normal'}")
     await pg.wait_for_timeout(500)
     await pg.screenshot(path=f'game-{tag}.png',full_page=(w<600))
     await pg.locator('#board .tl').nth(24).click(); await pg.wait_for_timeout(200)

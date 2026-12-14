@@ -16,7 +16,7 @@ async def main():
             lvl=['easy','normal','hard'][g%3]
             n=2+g%5
             players=[{'name':f'B{k}','tok':['karhu','kettu','pollo','norppa','hirvi','janis'][k],'ai':['easy','normal','hard'][(k+g)%3]} for k in range(n)]
-            cfg={'players':players,'set':{'cash':1500,'limit':120 if g%2 else 300,'speed':'testi','auction':g%4!=3,'pot':g%2==0,'go2':g%3==0}}
+            cfg={'players':players,'set':{'cash':1500,'limit':120 if g%2 else 300,'speed':'test','auction':g%4!=3,'pot':g%2==0,'go2':g%3==0}}
             await pg.evaluate('cfg=>TK.newGame(cfg)',cfg)
             for _ in range(600):
                 st=await pg.evaluate('()=>({over:TK.S.over,round:TK.S.round,err:window.__err||null})')

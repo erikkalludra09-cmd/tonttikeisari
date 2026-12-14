@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonttikeisari</title>
-<meta name="claude:search" content="Tonttikeisari on selaimessa pelattava kiinteistöpeli suomalaisilla kaupungeilla. Heitä noppaa, osta kaupunkeja, satamia ja laitoksia, kerää vuokria, rakenna taloja ja hotelleja, käy kauppaa ja osallistu huutokauppoihin. Pelaa 2–6 pelaajalla samalla laitteella tai botteja vastaan. Neliönmuotoinen lautapeli, jonka keskellä on järvimaisema.">
+<meta name="claude:search" content="Tonttikeisari is a browser property-trading board game with cities from eight countries, each shown with its flag. Roll 3D dice, buy cities, harbors and utilities, collect rent, build houses and hotels, trade and bid in auctions, and watch a country-themed meme animation when a city is bought. Play with 2 to 6 players on one device or against bots. Dark square board with a northern-lights scene in the middle.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#071116;--bg2:#0c1a20;--panel:#10222a;--tile:#14272f;--ink:#ecf6f5;--mute:#8aa5ab;--line:#22404a;--acc:#ff4d6d;--go:#34e0a1;--goi:#04261b;--gold:#ffd43b}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <header class="top">
 <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 20 10l15 11v15H5z" fill="#ecf6f5"/><path d="M11 10 13 2l7 5 7-5 2 8z" fill="#ffd166"/><rect x="16" y="25" width="8" height="11" rx="1" fill="#ff4d6d"/></svg>Tonttikeisari</h1>
-<nav><button class="btn alt" id="bTrade" disabled>Kauppa</button><button class="btn alt" id="bSpd">Nopeus: normaali</button><button class="btn alt" id="bRules">Säännöt</button><button class="btn" id="bNew">Uusi peli</button></nav>
+<nav><button class="btn alt" id="bTrade" disabled>Trade</button><button class="btn alt" id="bSpd">Speed: normal</button><button class="btn alt" id="bRules">Rules</button><button class="btn" id="bNew">New game</button></nav>
 </header>
 
 <style>
@@ -47,12 +47,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18
 .tl.t{flex-direction:column-reverse}.tl.l{flex-direction:row-reverse}.tl.r{flex-direction:row}
 .band{flex:none;height:1.8cqw;background:var(--gc);display:flex;align-items:center;justify-content:center;gap:.3cqw}
 .l .band,.r .band{height:auto;width:1.8cqw;flex-direction:column}
-.tx{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45cqw;padding:.3cqw}
-.nm{font:600 1.5cqw/1.1 Rubik,Inter,sans-serif}
+.tx{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;padding:.3cqw}
+.nm{font:600 1.45cqw/1.1 Rubik,Inter,sans-serif}
 .pr{display:flex;align-items:center;justify-content:center;gap:.3cqw;font:600 1.3cqw/1 Inter,sans-serif;color:var(--mute);white-space:nowrap}
 .ob svg{width:2.3cqw;height:2.3cqw;display:block}
 .tl.own .pr{color:var(--ink)}
-.ab{display:none;font:700 2.2cqw/1 Rubik,Inter,sans-serif}
+.fl svg{width:2.7cqw;height:1.8cqw;display:block;border-radius:.25cqw;box-shadow:0 0 0 .12cqw #0008}
+.l .fl svg,.r .fl svg{width:2.3cqw;height:1.55cqw}
+.ab{display:none;font:700 2.1cqw/1 Rubik,Inter,sans-serif}
 .ic svg{width:3.3cqw;height:3.3cqw;display:block}
 .l .tx,.r .tx{gap:.25cqw}.l .ic svg,.r .ic svg{width:2.5cqw;height:2.5cqw}.l .q,.r .q{width:3cqw;height:3cqw;font-size:2cqw}
 .q{display:grid;place-items:center;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--acc);color:#fff;font:800 2.3cqw/1 Rubik,sans-serif}
@@ -66,7 +68,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18
 .tl.c{justify-content:center;align-items:center;gap:.5cqw;padding:.6cqw;color:#fff}
 .tl.c .nm{font-size:1.9cqw;font-weight:700}.tl.c .ic svg{width:5.4cqw;height:5.4cqw}.tl.c .pr{color:#ffffffd9}
 .c0{background:linear-gradient(140deg,#22c98d,#0c6e52)}.c10{background:linear-gradient(140deg,#41545e,#1d2b32)}.c20{background:linear-gradient(140deg,#1aa3b8,#0b5868)}.c30{background:linear-gradient(140deg,#ff5d79,#a8213b)}
-@container (max-width:520px){.tx .nm,.tx .pr,.tl.c .pr{display:none}.tx .ab{display:block}.tl.c .nm{font-size:2.3cqw}}
+@container (max-width:520px){.tx .nm,.tx .pr,.tl.c .pr{display:none}.tx .ab{display:block}.tl.c .nm{font-size:2.3cqw}.fl svg,.l .fl svg,.r .fl svg{width:3.4cqw;height:2.25cqw}}
 #tokens{position:absolute;inset:0;pointer-events:none;z-index:3}
 .tok{position:absolute;left:0;top:0;width:4.4cqw;height:4.4cqw;transition:transform .17s ease-out}
 .tok svg{width:100%;height:100%;display:block;transition:transform .2s}
@@ -78,11 +80,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18
 #who{display:flex;align-items:center;gap:10px;text-align:start;font:700 clamp(15px,2.3cqw,22px)/1.1 Rubik,sans-serif}
 #who svg{width:clamp(30px,4.8cqw,44px);height:auto;flex:none}
 #who small{font:600 13px Inter,sans-serif;color:var(--mute)}
-#dice{display:flex;gap:clamp(8px,1.8cqw,16px)}
-.die{width:clamp(36px,7cqw,62px);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;border-radius:22%;background:linear-gradient(#fff,#dfe8ea);box-shadow:inset 0 -.5cqw 0 #0002,0 .6cqw 1.4cqw #0008}
-.die i{margin:14%;border-radius:50%}.die i.on{background:#0d1a1f}
-.die.rl{animation:wob .25s linear infinite}
-@keyframes wob{0%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}100%{transform:rotate(-14deg)}}
+#dice{display:flex;gap:clamp(14px,2.6cqw,24px);perspective:700px;padding:4px 0 10px}
+.dw{--s:clamp(38px,6.8cqw,60px);position:relative;width:var(--s);height:var(--s)}
+.dw::after{content:'';position:absolute;left:10%;right:10%;bottom:-18%;height:14%;border-radius:50%;background:#000a}
+.dw.rl{animation:hop var(--rt,800ms) ease-out}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-55%)}62%{transform:translateY(0)}78%{transform:translateY(-14%)}}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--rt,0ms) cubic-bezier(.2,.75,.25,1)}
+.fc{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;border-radius:18%;background:linear-gradient(145deg,#fff,#d6e1e4);box-shadow:inset 0 0 0 1px #0002;backface-visibility:hidden}
+.fc i{margin:14%;border-radius:50%}.fc i.on{background:radial-gradient(circle at 35% 35%,#33454c,#081216)}
+.f1{transform:translateZ(calc(var(--s)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.f2{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 #msg{margin:0;font-size:clamp(14px,1.9cqw,17px);max-width:40ch;color:#d6e6e8}
 #acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #cardv{position:absolute;z-index:2;inset:0;display:grid;place-items:center;background:#000a}
@@ -92,9 +100,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18
 .crd p{margin:0;padding:16px;font-size:17px}
 .crd .acts{padding:0 16px 16px;margin:0;justify-content:center}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
+.meme{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.mcap{position:absolute;left:50%;top:50%;display:grid;justify-items:center;gap:1.2cqw;animation:mc 2.5s ease-out both}
+.mcap svg{width:13cqw;height:8.7cqw;border-radius:.8cqw;box-shadow:0 0 0 .3cqw #fff,0 1cqw 3cqw #000b}
+.mcap span{font:400 clamp(30px,8cqw,80px)/1 Anton,Impact,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:.45cqw #000;paint-order:stroke fill;white-space:nowrap;letter-spacing:.02em}
+@keyframes mc{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}14%{transform:translate(-50%,-50%) scale(1.18) rotate(5deg);opacity:1}24%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}84%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-50%) scale(1.12);opacity:0}}
+.mi{position:absolute;left:var(--x);top:-14%;width:var(--w);height:var(--w);animation:fall var(--d) linear var(--dl) both}
+.mi.up{top:auto;bottom:-14%}
+.mi svg{width:100%;height:100%;display:block}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(var(--ty)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.mi{display:none}.mcap{transform:translate(-50%,-50%)}}
 </style>
 <main>
-<section class="bw" aria-label="Pelilauta"><div id="board"><div id="stage"><svg class="scene" id="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="sc"><div id="who"></div><div id="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div><p id="msg" aria-live="polite">Valitse pelaajat ja aloita peli.</p><div id="acts"></div></div><div id="cardv" hidden></div></div><div id="tokens"></div></div></section>
+<section class="bw" aria-label="Game board"><div id="board"><div id="stage"><svg class="scene" id="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="sc"><div id="who"></div><div id="dice"><div class="dw"><div class="cube" id="d1"></div></div><div class="dw"><div class="cube" id="d2"></div></div></div><p id="msg" aria-live="polite">Pick your players and start a game.</p><div id="acts"></div></div><div id="cardv" hidden></div></div><div id="tokens"></div></div></section>
 
 <style>
 #side{display:grid;gap:14px}
@@ -117,9 +135,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18
 .mut{color:var(--mute)}
 </style>
 <aside id="side">
-<section class="panel"><h2>Pelaajat</h2><div id="plist"><p class="mut">Peli ei ole vielä alkanut.</p></div></section>
-<section class="panel"><h2>Varallisuus kierroksittain</h2><svg id="chart" role="img" aria-label="Pelaajien varallisuus kierroksittain"></svg></section>
-<section class="panel"><h2>Tapahtumat</h2><ol id="log"></ol></section>
+<section class="panel"><h2>Players</h2><div id="plist"><p class="mut">The game hasn't started yet.</p></div></section>
+<section class="panel"><h2>Net worth by round</h2><svg id="chart" role="img" aria-label="Players' net worth by round"></svg></section>
+<section class="panel"><h2>Events</h2><ol id="log"></ol></section>
 </aside>
 </main>
 
@@ -141,7 +159,8 @@ input[type=text],input[type=number],select{min-height:44px;font-size:16px;paddin
 .ck input{width:22px;height:22px;accent-color:var(--go);flex:none}
 .pc{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .pc .hd{padding:16px;background:linear-gradient(135deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#000));color:#fff;text-shadow:0 1px 3px #0006}
-.pc .hd h3{margin:2px 0 0;font-size:26px}.pc .hd small{font-weight:600;font-size:14px}
+.pc .hd h3{margin:2px 0 0;font-size:26px;display:flex;align-items:center;gap:10px}.pc .hd small{font-weight:600;font-size:14px}
+.pc .hd h3 svg{width:36px;height:24px;border-radius:4px;box-shadow:0 0 0 2px #fff;flex:none}
 .pc table{width:100%;border-collapse:collapse;font-size:15px}
 .pc td{padding:7px 16px;border-top:1px solid var(--line)}.pc td+td{text-align:end;font-weight:700}
 .pc tr.now td{background:color-mix(in srgb,var(--gc) 22%,transparent)}
@@ -156,6 +175,7 @@ input[type=text],input[type=number],select{min-height:44px;font-size:16px;paddin
 .tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .ti{display:flex;align-items:center;gap:8px;min-height:40px}
 .ti input{width:20px;height:20px;accent-color:var(--go);flex:none}
+.ti .fl svg{width:24px;height:16px;border-radius:3px}
 .dot{width:14px;height:14px;border-radius:4px;background:var(--gc);flex:none}
 .money{display:grid;gap:4px;margin-top:8px;font-weight:600;font-size:14px}
 .res{font-weight:700;margin:12px 0 0;color:var(--go)}
@@ -164,59 +184,60 @@ input[type=text],input[type=number],select{min-height:44px;font-size:16px;paddin
 .bar{height:10px;border-radius:5px;background:var(--pc)}
 .rules{padding-left:22px}.rules li{margin:6px 0}
 </style>
-<div class="ovl" id="ovl" hidden><div class="box" id="box" role="dialog" aria-modal="true" aria-label="Pelin ikkuna"></div></div>
+<div class="ovl" id="ovl" hidden><div class="box" id="box" role="dialog" aria-modal="true" aria-label="Game dialog"></div></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const fmt=n=>Math.round(n).toLocaleString('fi-FI')+' €';
-const SAL=200,POT=-2,KEY='tonttikeisari.peli.v1',SKEY='tonttikeisari.asetukset.v1';
-const GR={A:{c:'#b07a4f',h:50},B:{c:'#8fd14f',h:50},C:{c:'#ffa94d',h:100},D:{c:'#b18cff',h:100},E:{c:'#2ec5e0',h:150},F:{c:'#ff6b81',h:150},G:{c:'#ffd43b',h:200},H:{c:'#4c7dff',h:200}};
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const SAL=220,JF=60,POT=-2,KEY='tonttikeisari.game.v2',SKEY='tonttikeisari.settings.v2';
+const GR={A:{c:'#8fd14f',h:60,k:'BR',n:'Brazil'},B:{c:'#ffa94d',h:60,k:'ES',n:'Spain'},C:{c:'#2ec5e0',h:110,k:'FI',n:'Finland'},D:{c:'#ff6b6b',h:110,k:'IT',n:'Italy'},E:{c:'#ffd43b',h:160,k:'DE',n:'Germany'},F:{c:'#4c7dff',h:160,k:'FR',n:'France'},G:{c:'#ff9ecf',h:210,k:'JP',n:'Japan'},H:{c:'#b18cff',h:210,k:'US',n:'USA'}};
 const T=[
-{t:'start',n:'Lähtö'},{t:'prop',n:'Kajaani',g:'A',p:60},{t:'chest',n:'Yllätys'},{t:'prop',n:'Kemi',g:'A',p:60},{t:'tax',n:'Tulovero',a:200},
-{t:'port',n:'Hangon satama',p:200},{t:'prop',n:'Kokkola',g:'B',p:100},{t:'chance',n:'Sattuma'},{t:'prop',n:'Seinäjoki',g:'B',p:100},{t:'prop',n:'Mikkeli',g:'B',p:120},
-{t:'jail',n:'Vankila'},{t:'prop',n:'Joensuu',g:'C',p:140},{t:'util',n:'Sähkölaitos',p:150,k:'e'},{t:'prop',n:'Kouvola',g:'C',p:140},{t:'prop',n:'Lappeenranta',g:'C',p:160},
-{t:'port',n:'Turun satama',p:200},{t:'prop',n:'Pori',g:'D',p:180},{t:'chest',n:'Yllätys'},{t:'prop',n:'Kotka',g:'D',p:180},{t:'prop',n:'Hämeenlinna',g:'D',p:200},
-{t:'free',n:'Mökkiloma'},{t:'prop',n:'Vaasa',g:'E',p:220},{t:'chance',n:'Sattuma'},{t:'prop',n:'Kuopio',g:'E',p:220},{t:'prop',n:'Lahti',g:'E',p:240},
-{t:'port',n:'Naantalin satama',p:200},{t:'prop',n:'Jyväskylä',g:'F',p:260},{t:'prop',n:'Oulu',g:'F',p:260},{t:'util',n:'Vesilaitos',p:150,k:'w'},{t:'prop',n:'Rovaniemi',g:'F',p:280},
-{t:'gojail',n:'Kiinni jäit!'},{t:'prop',n:'Turku',g:'G',p:300},{t:'prop',n:'Tampere',g:'G',p:300},{t:'chest',n:'Yllätys'},{t:'prop',n:'Espoo',g:'G',p:320},
-{t:'port',n:'Vuosaaren satama',p:200},{t:'chance',n:'Sattuma'},{t:'prop',n:'Eira',g:'H',p:350},{t:'tax',n:'Luksusvero',a:100},{t:'prop',n:'Kaivopuisto',g:'H',p:400}];
+{t:'start',n:'Start'},{t:'prop',n:'Salvador',g:'A',p:70},{t:'prop',n:'Rio de Janeiro',g:'A',p:80},{t:'chance',n:'Fortune'},{t:'port',n:'Rotterdam Harbor',p:180},
+{t:'prop',n:'Valencia',g:'B',p:110},{t:'tax',n:'Tax Bill',a:160},{t:'prop',n:'Barcelona',g:'B',p:110},{t:'chest',n:'Surprise'},{t:'prop',n:'Madrid',g:'B',p:130},
+{t:'jail',n:'Jail'},{t:'prop',n:'Turku',g:'C',p:150},{t:'prop',n:'Tampere',g:'C',p:150},{t:'util',n:'Power Grid',p:160,k:'e'},{t:'prop',n:'Helsinki',g:'C',p:170},
+{t:'chance',n:'Fortune'},{t:'port',n:'Singapore Harbor',p:180},{t:'prop',n:'Naples',g:'D',p:190},{t:'prop',n:'Milan',g:'D',p:190},{t:'prop',n:'Rome',g:'D',p:210},
+{t:'free',n:'Cabin Break'},{t:'chest',n:'Surprise'},{t:'prop',n:'Hamburg',g:'E',p:230},{t:'prop',n:'Munich',g:'E',p:230},{t:'prop',n:'Berlin',g:'E',p:250},
+{t:'chance',n:'Fortune'},{t:'prop',n:'Lyon',g:'F',p:270},{t:'util',n:'Water Supply',p:160,k:'w'},{t:'prop',n:'Nice',g:'F',p:270},{t:'prop',n:'Paris',g:'F',p:290},
+{t:'gojail',n:'Busted!'},{t:'port',n:'Sydney Harbor',p:180},{t:'prop',n:'Osaka',g:'G',p:310},{t:'prop',n:'Kyoto',g:'G',p:310},{t:'chest',n:'Surprise'},
+{t:'prop',n:'Tokyo',g:'G',p:330},{t:'tax',n:'Luxury Fee',a:90},{t:'prop',n:'Los Angeles',g:'H',p:360},{t:'port',n:'Vancouver Harbor',p:180},{t:'prop',n:'New York',g:'H',p:420}];
+const PORTR=[30,65,130,230];
 const CH=[
-{x:'Siirry Lähtöön ja nosta palkka.',t:'goto',to:0},
-{x:'Saat kutsun Kaivopuistoon. Siirry sinne.',t:'goto',to:39},
-{x:'Työmatka Turkuun. Siirry Turkuun.',t:'goto',to:31},
-{x:'Mökkireissu Joensuuhun. Siirry Joensuuhun.',t:'goto',to:11},
-{x:'Laiva lähtee! Siirry Vuosaaren satamaan.',t:'goto',to:35},
-{x:'Siirry lähimpään satamaan. Jos se on jonkun omistama, maksa kaksinkertainen vuokra.',t:'port'},
-{x:'Siirry lähimpään satamaan. Jos se on jonkun omistama, maksa kaksinkertainen vuokra.',t:'port'},
-{x:'Siirry lähimpään laitokseen. Jos se on jonkun omistama, heitä noppaa ja maksa 10 × silmäluku.',t:'util'},
-{x:'Unohdit lompakon kotiin. Peruuta 3 ruutua.',t:'back',n:3},
-{x:'Kiinni jäit! Mene suoraan vankilaan. Et kulje Lähdön kautta.',t:'jail'},
-{x:'Vapaudu vankilasta. Säilytä kortti, kunnes tarvitset sitä.',t:'free'},
-{x:'Osakkeesi tuottivat osinkoa 50 €.',t:'money',a:50},
-{x:'Voitit kyläjuhlien arpajaisissa 150 €.',t:'money',a:150},
-{x:'Ylinopeussakko 15 €.',t:'money',a:-15},
-{x:'Kattoremontti: maksa 25 € jokaisesta talosta ja 100 € jokaisesta hotellista.',t:'rep',h:25,H:100},
-{x:'Sinut valittiin taloyhtiön puheenjohtajaksi. Maksa jokaiselle pelaajalle 50 €.',t:'payEach',a:50}];
+{x:'Red-eye flight home. Go to Start and collect your salary.',t:'goto',to:0},
+{x:'Your band is touring Japan. Travel to Tokyo.',t:'goto',to:35},
+{x:'Fashion week! Travel to Paris.',t:'goto',to:29},
+{x:'Sudden pizza craving. Travel to Naples.',t:'goto',to:17},
+{x:'Cargo delay. Sail to the nearest harbor. If someone owns it, pay them double rent.',t:'port'},
+{x:'Ship ahoy! Sail to the nearest harbor. If someone owns it, pay them double rent.',t:'port'},
+{x:'Lost luggage. Go back 2 spaces.',t:'back',n:2},
+{x:'Street food tour. Move forward 4 spaces.',t:'fwd',n:4},
+{x:'Customs found something odd in your bag. Go straight to Jail.',t:'jail'},
+{x:'Lawyer on speed dial. Keep this card and use it to leave Jail once.',t:'free'},
+{x:'Your travel vlog went viral. Collect $120.',t:'money',a:120},
+{x:'Frequent flyer miles pay off. Collect $80.',t:'money',a:80},
+{x:'Currency exchange bonus. Collect $40.',t:'money',a:40},
+{x:'Missed your connecting flight. Pay $70.',t:'money',a:-70},
+{x:'Roaming charges! Pay $35.',t:'money',a:-35},
+{x:'Hotel inspection: pay $30 for each house and $90 for each hotel you own.',t:'rep',h:30,H:90}];
 const CC=[
-{x:'Siirry Lähtöön ja nosta palkka.',t:'goto',to:0},
-{x:'Veronpalautus 120 €.',t:'money',a:120},
-{x:'Mökin vuokratulot 100 €.',t:'money',a:100},
-{x:'Myit vanhan soutuveneen. Saat 75 €.',t:'money',a:75},
-{x:'Löysit metsästä kantarelleja ja myit ne torilla. Saat 30 €.',t:'money',a:30},
-{x:'Kesätyöpalkka 100 €.',t:'money',a:100},
-{x:'Perit kaukaiselta sukulaiselta 100 €.',t:'money',a:100},
-{x:'Hammaslääkärilasku 50 €.',t:'money',a:-50},
-{x:'Kotivakuutuksen maksu 50 €.',t:'money',a:-50},
-{x:'Pysäköintisakko 40 €.',t:'money',a:-40},
-{x:'Sähkölasku 60 €.',t:'money',a:-60},
-{x:'Saunan remontti: maksa 40 € jokaisesta talosta ja 115 € jokaisesta hotellista.',t:'rep',h:40,H:115},
-{x:'Synttärisi! Jokainen pelaaja antaa sinulle 20 €.',t:'getEach',a:20},
-{x:'Kalastuskisan voitto 25 €.',t:'money',a:25},
-{x:'Mene suoraan vankilaan. Et kulje Lähdön kautta.',t:'jail'},
-{x:'Vapaudu vankilasta. Säilytä kortti, kunnes tarvitset sitä.',t:'free'}];
-const TOK=[{id:'karhu',n:'Karhu',c:'#c47a3a'},{id:'kettu',n:'Kettu',c:'#ff8a2a'},{id:'pollo',n:'Pöllö',c:'#9a86ff'},{id:'norppa',n:'Norppa',c:'#7fa8c6'},{id:'hirvi',n:'Hirvi',c:'#4cc27a'},{id:'janis',n:'Jänis',c:'#ff5fa8'}];
+{x:'Garage sale success. Collect $60.',t:'money',a:60},
+{x:'Your freelance gig paid off. Collect $110.',t:'money',a:110},
+{x:'You won a cooking contest. Collect $70.',t:'money',a:70},
+{x:'Your tax refund arrived. Collect $90.',t:'money',a:90},
+{x:'You found a wallet and returned it. The grateful owner gives you $40.',t:'money',a:40},
+{x:'Crypto dip. Pay $90.',t:'money',a:-90},
+{x:'Plumbing emergency. Pay $80.',t:'money',a:-80},
+{x:'Gym membership renewal. Pay $45.',t:'money',a:-45},
+{x:'Your cat knocked over a vase. Pay $25.',t:'money',a:-25},
+{x:'Housewarming party! Every player gives you $25.',t:'getEach',a:25},
+{x:'You hosted a group dinner. Pay every player $20.',t:'payEach',a:20},
+{x:'Storm damage: pay $35 for each house and $110 for each hotel you own.',t:'rep',h:35,H:110},
+{x:'Wrong turn! Go to the nearest utility. If someone owns it, roll and pay them 10 × the dice.',t:'util'},
+{x:'Sleepwalking incident. Go straight to Jail.',t:'jail'},
+{x:'Lucky charm. Keep this card and use it to leave Jail once.',t:'free'},
+{x:'Charity fun run. Pay $20.',t:'money',a:-20}];
+const TOK=[{id:'karhu',n:'Bear',c:'#c47a3a'},{id:'kettu',n:'Fox',c:'#ff8a2a'},{id:'pollo',n:'Owl',c:'#9a86ff'},{id:'norppa',n:'Seal',c:'#7fa8c6'},{id:'hirvi',n:'Moose',c:'#4cc27a'},{id:'janis',n:'Hare',c:'#ff5fa8'}];
 const FACE={
 karhu:c=>`<circle cx="10" cy="11" r="6" fill="${c}"/><circle cx="30" cy="11" r="6" fill="${c}"/><circle cx="10" cy="11" r="3" fill="#0003"/><circle cx="30" cy="11" r="3" fill="#0003"/><circle cx="20" cy="22" r="14" fill="${c}"/><ellipse cx="20" cy="28" rx="7.5" ry="5.5" fill="#f3e2c7"/><ellipse cx="20" cy="25.6" rx="3" ry="2" fill="#222"/><circle cx="14.5" cy="19" r="1.9" fill="#222"/><circle cx="25.5" cy="19" r="1.9" fill="#222"/>`,
 kettu:c=>`<path d="M5 5 15 14h10l10-9-2 17q-3 12-13 15Q10 34 7 22Z" fill="${c}"/><path d="M8 22q4 9 12 15 8-6 12-15-6 4-12 4T8 22Z" fill="#fff"/><circle cx="14" cy="20" r="1.9" fill="#222"/><circle cx="26" cy="20" r="1.9" fill="#222"/><ellipse cx="20" cy="33.5" rx="2.4" ry="1.7" fill="#222"/>`,
@@ -231,22 +252,49 @@ const ICON={
 port:ic('<circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M4 14a8 7 0 0 0 16 0"/>'),
 e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 14h6l-1.5 8L19 10h-6.5z" fill="#ffd43b"/></svg>',
 w:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 7.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3 12 3z" fill="#2ec5e0"/></svg>',
-tax:ic('<circle cx="12" cy="12" r="9"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.5 11h6M7.5 13.5h6"/>'),
+tax:ic('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>'),
 start:ic('<path d="M21 12H4m6-6-6 6 6 6"/>'),
 jail:ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.3 3v18M14.7 3v18"/>'),
 free:ic('<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5M17 6V3.5"/>'),
 cop:ic('<path d="M6 19v-6a6 6 0 0 1 12 0v6M4 19h16M12 3v2M5 6l1.4 1.4M19 6l-1.4 1.4"/>')};
+const usDots=[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${(1.6+c*2.45).toFixed(2)}" cy="${(1.5+r*2.55).toFixed(2)}" r=".55" fill="#fff"/>`).join('')).join('');
+const FLAG={
+BR:'<rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/>',
+ES:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
+FI:'<rect width="30" height="20" fill="#fff"/><rect x="8" width="5.5" height="20" fill="#002f6c"/><rect y="7.25" width="30" height="5.5" fill="#002f6c"/>',
+IT:'<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>',
+DE:'<rect width="30" height="6.7" fill="#000"/><rect y="6.6" width="30" height="6.8" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/>',
+FR:'<rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/>',
+JP:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+US:'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(k=>`<rect y="${(k*20/13).toFixed(2)}" width="30" height="${(20/13).toFixed(2)}" fill="#b22234"/>`).join('')+'<rect width="13" height="10.77" fill="#3c3b6e"/>'+usDots};
+const flagSVG=k=>`<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAG[k]}</svg>`;
+const ITEM={
+ball:'<circle cx="20" cy="20" r="17" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M20 12l6 4.5-2.3 7h-7.4l-2.3-7z" fill="#222"/><path d="M20 12V4M26 16.5l7.5-3M23.7 23.5l4.6 7M16.3 23.5l-4.6 7M14 16.5l-7.5-3" stroke="#222" stroke-width="1.5"/>',
+conf:'<rect x="15" y="6" width="10" height="28" rx="2" fill="#ffdf00" transform="rotate(25 20 20)"/>',
+confg:'<rect x="15" y="6" width="10" height="28" rx="2" fill="#2fbf5a" transform="rotate(-30 20 20)"/>',
+orange:'<circle cx="20" cy="22" r="14" fill="#ff9a1f"/><circle cx="15" cy="17" r="3" fill="#ffc46b"/><path d="M20 8q6-6 12-2-6 5-12 2z" fill="#3c9a3c"/>',
+rose:'<circle cx="20" cy="15" r="9" fill="#d7263d"/><path d="M14 15q6 8 12 0" stroke="#8a1020" stroke-width="2" fill="none"/><path d="M20 24v13" stroke="#2f7a2f" stroke-width="3"/><path d="M20 31q-7-2-8-7 6 0 8 7z" fill="#3c9a3c"/>',
+steam:'<g fill="#fff" opacity=".92"><circle cx="14" cy="24" r="8"/><circle cx="24" cy="19" r="10"/><circle cx="28" cy="28" r="7"/><circle cx="18" cy="30" r="7"/></g>',
+pizza:'<path d="M20 37 4 8q16-8 32 0z" fill="#ffc94d"/><path d="M4 8q16-8 32 0l-2 4q-14-7-28 0z" fill="#c9803a"/><circle cx="16" cy="16" r="3" fill="#d7263d"/><circle cx="24" cy="18" r="3" fill="#d7263d"/><circle cx="20" cy="26" r="2.6" fill="#d7263d"/>',
+pretzel:'<path d="M20 30C8 22 6 8 14 8s8 14 6 18M20 30c12-8 14-22 6-22s-8 14-6 18M12 26q8-6 16 0" fill="none" stroke="#a0582a" stroke-width="4.5" stroke-linecap="round"/><g fill="#fff"><circle cx="13" cy="13" r="1"/><circle cx="27" cy="14" r="1"/><circle cx="20" cy="27" r="1"/></g>',
+croissant:'<path d="M4 27q2-17 16-17t16 17q-4-4-8-3-2-8-8-8t-8 8q-4-1-8 3z" fill="#e0a050" stroke="#a86a28" stroke-width="1.5"/><path d="M14 16l3 7M20 15v8M26 16l-3 7" stroke="#a86a28" stroke-width="1.5"/>',
+baguette:'<g transform="rotate(-30 20 20)"><rect x="2" y="15" width="36" height="10" rx="5" fill="#e3ad5f"/><path d="M9 17l4 6M17 17l4 6M25 17l4 6" stroke="#b07a35" stroke-width="1.8" stroke-linecap="round"/></g>',
+sushi:'<rect x="6" y="18" width="28" height="12" rx="6" fill="#fafafa" stroke="#ddd"/><path d="M5 20q15-10 30 0q-2 4-15 3T5 20z" fill="#ff8a5c"/><path d="M8 17.5q12-5 24 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"/><rect x="17" y="12" width="6" height="18" fill="#1e2b22"/>',
+petal:'<path d="M20 6q10 10 0 28Q10 16 20 6z" fill="#ffb7d0"/>',
+burger:'<path d="M6 18q0-12 14-12t14 12z" fill="#e0a050"/><rect x="5" y="18" width="30" height="4" rx="2" fill="#5fb04a"/><rect x="5" y="22" width="30" height="6" rx="3" fill="#6b3a22"/><rect x="5" y="28" width="30" height="6" rx="3" fill="#e0a050"/>',
+star:'<path d="M20 4l4.7 10 10.8 1.2-8 7.4 2.2 10.7L20 28l-9.7 5.3 2.2-10.7-8-7.4L15.3 14z" fill="#ffd43b"/>'};
+const MEME={BR:{t:'GOOOOL!',it:['ball','conf','confg']},ES:{t:'¡OLÉ!',it:['orange','rose']},FI:{t:'SAUNA TIME!',it:['steam'],up:1},IT:{t:'MAMMA MIA!',it:['pizza']},DE:{t:'WUNDERBAR!',it:['pretzel']},FR:{t:'OOH LÀ LÀ!',it:['croissant','baguette']},JP:{t:'SUGOI!',it:['sushi','petal']},US:{t:'FREEDOM!',it:['burger','star']}};
 const own=t=>t.t==='prop'||t.t==='port'||t.t==='util';
 const OWN=[],GRP={},PORTS=[],UTILS=[];
 T.forEach((t,i)=>{if(own(t))OWN.push(i);if(t.t==='prop'){(GRP[t.g]=GRP[t.g]||[]).push(i);const b=Math.max(2,Math.round(t.p*.08)),r5=x=>Math.round(x/5)*5;t.r=[b,r5(b*5),r5(b*15),r5(b*40),r5(b*50),r5(b*60)]}if(t.t==='port')PORTS.push(i);if(t.t==='util')UTILS.push(i)});
 const gcol=i=>T[i].t==='prop'?GR[T[i].g].c:T[i].t==='port'?'#7f97a3':'#c9a227';
-const LV={easy:'helppo',normal:'normaali',hard:'vaikea'};
+const LV={easy:'easy',normal:'normal',hard:'hard'};
 
 let S=null,GEN=0,LAST=null,SAVED=null,TR=null,RQ=0;
 const UI={wait:null,card:null,auc:null,modal:null,pi:-1,bkc:false};
 const ABORT={abort:1};
-const SPD={hidas:{st:240,th:900,dc:650},normaali:{st:120,th:450,dc:400},nopea:{st:55,th:180,dc:180},testi:{st:0,th:0,dc:0}};
-const sp=()=>SPD[S&&S.set.speed]||SPD.normaali;
+const SPD={slow:{st:240,th:900,dc:1100},normal:{st:120,th:450,dc:800},fast:{st:55,th:180,dc:450},test:{st:0,th:0,dc:0}};
+const sp=()=>SPD[S&&S.set.speed]||SPD.normal;
 const TILES=[];
 
 function sleep(ms){const g=GEN;return new Promise((res,rej)=>{const f=()=>g===GEN?res():rej(ABORT);ms>0?setTimeout(f,ms):queueMicrotask(f)})}
@@ -256,16 +304,16 @@ const cur=()=>S.players[S.turn];
 function log(x){S.log.unshift(x);if(S.log.length>160)S.log.length=160}
 const nw=p=>p.cash+OWN.reduce((s,i)=>{const r=S.pr[i];return r.o===p.i?s+(r.m?T[i].p/2:T[i].p)+(r.h?r.h*GR[T[i].g].h:0):s},0);
 
-/* ---------- lauta ---------- */
+/* ---------- board ---------- */
 function sideOf(i){return i%10===0?'c':i<10?'b':i<20?'l':i<30?'t':'r'}
 function rc(i){return i<=10?[11,11-i]:i<=20?[21-i,1]:i<=30?[1,i-19]:[i-29,11]}
 function tileHTML(i){
   const t=T[i];
-  if(i%10===0){const m={0:['start','Lähtö',`+${SAL} €`],10:['jail','Vankila','Vierailulla'],20:['free','Mökkiloma','<span id="potv"></span>'],30:['cop','Kiinni jäit!','Vankilaan']}[i];return `<span class="ic">${ICON[m[0]]}</span><span class="nm">${m[1]}</span><span class="pr">${m[2]}</span>`}
-  const band=t.t==='prop'?'<span class="band"></span>':'';
-  const icon=t.t==='port'?`<span class="ic">${ICON.port}</span>`:t.t==='util'?`<span class="ic">${ICON[t.k]}</span>`:t.t==='tax'?`<span class="ic">${ICON.tax}</span>`:t.t==='chance'?'<span class="q">?</span>':t.t==='chest'?'<span class="q y">!</span>':'';
-  const price=own(t)?`${t.p} €`:t.t==='tax'?`${t.a} €`:'';
-  return `${band}<span class="tx">${icon}<span class="nm">${t.n}</span>${t.t==='prop'?`<span class="ab">${t.n.slice(0,4)}</span>`:''}${price?`<span class="pr">${price}</span>`:''}</span>`;
+  if(i%10===0){const m={0:['start','Start','+'+fmt(SAL)],10:['jail','Jail','Visiting'],20:['free','Cabin Break','<span id="potv"></span>'],30:['cop','Busted!','Go to Jail']}[i];return `<span class="ic">${ICON[m[0]]}</span><span class="nm">${m[1]}</span><span class="pr">${m[2]}</span>`}
+  if(t.t==='prop')return `<span class="band"></span><span class="tx"><span class="fl">${flagSVG(GR[t.g].k)}</span><span class="nm">${t.n}</span><span class="ab">${t.n.slice(0,3)}</span><span class="pr">${fmt(t.p)}</span></span>`;
+  const icon=t.t==='port'?`<span class="ic">${ICON.port}</span>`:t.t==='util'?`<span class="ic">${ICON[t.k]}</span>`:t.t==='tax'?`<span class="ic">${ICON.tax}</span>`:t.t==='chance'?'<span class="q">?</span>':'<span class="q y">!</span>';
+  const price=own(t)?fmt(t.p):t.t==='tax'?fmt(t.a):'';
+  return `<span class="tx">${icon}<span class="nm">${t.n}</span>${price?`<span class="pr">${price}</span>`:''}</span>`;
 }
 function buildBoard(){
   const B=$('#board'),st=$('#stage');
@@ -294,13 +342,20 @@ function drawScene(){
 <path d="M0 400V352Q50 342 100 362T170 400Z" fill="#020b08"/><path d="M400 400V346Q350 340 310 360T250 400Z" fill="#020b08"/><path d="${near}" fill="#020b08"/>`;
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-function setDie(el,n){el.innerHTML=[0,1,2,3,4,5,6,7,8].map(k=>`<i class="${PIPS[n].includes(k)?'on':''}"></i>`).join('');el.setAttribute('aria-label','Noppa: '+n)}
+const FROT={1:[0,0],2:[90,0],3:[0,-90],4:[0,90],5:[-90,0],6:[0,180]};
+function buildDie(el){el.innerHTML=[1,2,3,4,5,6].map(n=>`<div class="fc f${n}">${[0,1,2,3,4,5,6,7,8].map(k=>`<i class="${PIPS[n].includes(k)?'on':''}"></i>`).join('')}</div>`).join('');el.dataset.x=0;el.dataset.y=0}
+function setDie(el,n,ms){
+  const [ax,ay]=FROT[n];let x=ax,y=ay;
+  if(ms){const kx=Math.round((+el.dataset.x||0)/360)+2+Math.floor(Math.random()*2),ky=Math.round((+el.dataset.y||0)/360)+1+Math.floor(Math.random()*2);x=ax+360*kx;y=ay+360*ky}
+  el.style.setProperty('--rt',(ms||0)+'ms');el.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;el.dataset.x=x;el.dataset.y=y;
+  el.setAttribute('aria-label','Die showing '+n);
+}
 
-/* ---------- piirto ---------- */
+/* ---------- drawing ---------- */
 function render(){if(!RQ)RQ=requestAnimationFrame(()=>{RQ=0;draw()})}
 function draw(){
   renderStage();
-  $('#bSpd').textContent='Nopeus: '+(S?S.set.speed:SET.set.speed);
+  $('#bSpd').textContent='Speed: '+(S?S.set.speed:SET.set.speed);
   if(!S)return;
   updTiles();renderPlayers();renderLog();placeTokens();
   $('#bTrade').disabled=!manager();
@@ -310,36 +365,36 @@ function updTiles(){
   OWN.forEach(i=>{const el=TILES[i],r=S.pr[i],o=r.o>=0?S.players[r.o]:null;
     el.classList.toggle('own',!!o);el.classList.toggle('mort',!!r.m);if(o)el.style.setProperty('--oc',o.c);
     const b=el.querySelector('.band');if(b&&b.dataset.h!==String(r.h)){b.innerHTML=r.h===5?'<i class="H"></i>':'<i class="h"></i>'.repeat(r.h);b.dataset.h=r.h}
-    const pr=el.querySelector('.pr'),ph=o?`<span class="ob">${tokSVG(o.tok)}</span>${r.m?'pantattu':T[i].t==='util'?(UTILS.every(j=>S.pr[j].o===r.o)?'10 ×':'4 ×'):fmt(rent(i,0))}`:`${T[i].p} €`;
+    const pr=el.querySelector('.pr'),ph=o?`<span class="ob">${tokSVG(o.tok)}</span>${r.m?'mortgaged':T[i].t==='util'?(UTILS.every(j=>S.pr[j].o===r.o)?'12 ×':'5 ×'):fmt(rent(i,0))}`:fmt(T[i].p);
     if(pr&&pr.dataset.k!==ph){pr.innerHTML=ph;pr.dataset.k=ph}
-    el.setAttribute('aria-label',T[i].n+(o?', omistaja '+o.name:'')+(r.m?', pantattu':''))});
-  const pv=$('#potv');if(pv)pv.textContent=S.set.pot?'Potti '+fmt(S.pot):'';
+    el.setAttribute('aria-label',T[i].n+(o?', owned by '+o.name:'')+(r.m?', mortgaged':''))});
+  const pv=$('#potv');if(pv)pv.textContent=S.set.pot?'Pot '+fmt(S.pot):'';
 }
 function renderPlayers(){
   $('#plist').innerHTML=S.players.map(p=>{
     const props=OWN.filter(i=>S.pr[i].o===p.i);
-    const st=p.out?'Konkurssi':[p.ai?'Botti, '+LV[p.ai]:'Ihminen',p.jail?'vankilassa':'',p.cards.length?'vapautuskortti':''].filter(Boolean).join(' · ');
-    return `<div class="pl${p.i===S.turn&&!S.over?' cur':''}${p.out?' out':''}" style="--pc:${p.c}">${tokSVG(p.tok)}<div><b>${esc(p.name)}</b><div class="st">${st}</div></div><div><div class="cash">${fmt(p.cash)}</div><div class="nw">yht. ${fmt(nw(p))}</div></div>${props.length?`<div class="chips">${props.map(i=>`<span class="chip${S.pr[i].m?' m':''}" style="--gc:${gcol(i)}" title="${esc(T[i].n)}"></span>`).join('')}</div>`:''}</div>`}).join('');
+    const st=p.out?'Bankrupt':[p.ai?'Bot, '+LV[p.ai]:'Human',p.jail?'in Jail':'',p.cards.length?'Jail card':''].filter(Boolean).join(' · ');
+    return `<div class="pl${p.i===S.turn&&!S.over?' cur':''}${p.out?' out':''}" style="--pc:${p.c}">${tokSVG(p.tok)}<div><b>${esc(p.name)}</b><div class="st">${st}</div></div><div><div class="cash">${fmt(p.cash)}</div><div class="nw">worth ${fmt(nw(p))}</div></div>${props.length?`<div class="chips">${props.map(i=>`<span class="chip${S.pr[i].m?' m':''}" style="--gc:${gcol(i)}" title="${esc(T[i].n)}"></span>`).join('')}</div>`:''}</div>`}).join('');
 }
 function renderLog(){$('#log').innerHTML=S.log.slice(0,80).map(x=>`<li>${esc(x)}</li>`).join('')}
 function renderStage(){
   const who=$('#who'),msg=$('#msg'),A=$('#acts'),cv=$('#cardv');
-  if(!S){who.innerHTML='';msg.textContent='Valitse pelaajat ja aloita peli.';A.innerHTML='<button class="btn" data-a="new">Uusi peli</button>';cv.hidden=true;return}
+  if(!S){who.innerHTML='';msg.textContent='Pick your players and start a game.';if(A.dataset.k!=='n'){A.innerHTML='<button class="btn" data-a="new">New game</button>';A.dataset.k='n'}cv.hidden=true;return}
   const p=cur(),w=UI.wait&&UI.wait.g===GEN?UI.wait:null,k=w?w.kind:null;
-  who.innerHTML=`${tokSVG(p.tok)}<span>${esc(p.name)}<br><small>Kierros ${S.reason==='limit'?S.set.limit:S.round}${S.set.limit?' / '+S.set.limit:''}</small></span>`;
+  who.innerHTML=`${tokSVG(p.tok)}<span>${esc(p.name)}<br><small>Round ${S.reason==='limit'?S.set.limit:S.round}${S.set.limit?' / '+S.set.limit:''}</small></span>`;
   let m='',b='';
-  if(S.over){m='Peli päättyi.';b='<button class="btn" data-a="new">Uusi peli</button><button class="btn alt" data-a="res">Tulokset</button>'}
-  else if(k==='roll'){m=S.dbl?'Tuplat! Heitä uudelleen.':'Sinun vuorosi. Voit rakentaa tai käydä kauppaa ennen heittoa.';b='<button class="btn" data-a="roll">Heitä noppaa</button>'}
-  else if(k==='jail'){m=`Olet vankilassa (yritys ${p.jail}/3).`;b=`<button class="btn" data-a="j-roll">Yritä tuplia</button><button class="btn alt" data-a="j-pay"${p.cash<50?' disabled':''}>Maksa 50 € ja heitä</button>${p.cards.length?'<button class="btn alt" data-a="j-card">Käytä kortti</button>':''}`}
-  else if(k==='buy'){const t=T[w.data.i];m=`Ostatko kohteen ${t.n} hintaan ${fmt(t.p)}?${p.cash<t.p?' Rahat eivät riitä – panttaa jotain napauttamalla omaa kohdettasi.':''}`;b=`<button class="btn" data-a="buy"${p.cash<t.p?' disabled':''}>Osta ${fmt(t.p)}</button><button class="btn alt" data-a="nobuy">${S.set.auction?'Huutokauppaan':'Älä osta'}</button>`}
-  else if(k==='end'){m='Rakenna, panttaa tai käy kauppaa napauttamalla kohteita – tai lopeta vuoro.';b='<button class="btn" data-a="end">Lopeta vuoro</button>'}
-  else if(k==='debt'){const d=w.data,q=S.players[d.p];m=`${q.name}: maksettavaa ${fmt(d.amt)} (${d.why}), rahaa ${fmt(q.cash)}. Myy taloja tai panttaa kohteita napauttamalla niitä.`;b=`<button class="btn" data-a="pay"${q.cash<d.amt?' disabled':''}>Maksa ${fmt(d.amt)}</button><button class="btn alt" data-a="bk">${UI.bkc?'Vahvista konkurssi':'Julista konkurssi'}</button>`}
-  else if(k==='auction'||UI.auc)m='Huutokauppa käynnissä.';
-  else if(k==='tradeAsk')m='Kauppatarjous odottaa vastausta.';
-  else m=p.ai?`${p.name} miettii…`:'';
+  if(S.over){m='Game over.';b='<button class="btn" data-a="new">New game</button><button class="btn alt" data-a="res">Results</button>'}
+  else if(k==='roll'){m=S.dbl?'Doubles! Roll again.':'Your turn. You can build or trade before you roll.';b='<button class="btn" data-a="roll">Roll dice</button>'}
+  else if(k==='jail'){m=`You're in Jail (attempt ${p.jail}/3).`;b=`<button class="btn" data-a="j-roll">Try for doubles</button><button class="btn alt" data-a="j-pay"${p.cash<JF?' disabled':''}>Pay ${fmt(JF)} and roll</button>${p.cards.length?'<button class="btn alt" data-a="j-card">Use card</button>':''}`}
+  else if(k==='buy'){const t=T[w.data.i];m=`Buy ${t.n} for ${fmt(t.p)}?${p.cash<t.p?' Not enough cash. Tap one of your properties to mortgage it.':''}`;b=`<button class="btn" data-a="buy"${p.cash<t.p?' disabled':''}>Buy for ${fmt(t.p)}</button><button class="btn alt" data-a="nobuy">${S.set.auction?'Auction it':'Pass'}</button>`}
+  else if(k==='end'){m='Tap your properties to build or mortgage, trade, or end your turn.';b='<button class="btn" data-a="end">End turn</button>'}
+  else if(k==='debt'){const d=w.data,q=S.players[d.p];m=`${q.name}: you owe ${fmt(d.amt)} (${d.why}) and have ${fmt(q.cash)}. Sell houses or mortgage properties by tapping them.`;b=`<button class="btn" data-a="pay"${q.cash<d.amt?' disabled':''}>Pay ${fmt(d.amt)}</button><button class="btn alt" data-a="bk">${UI.bkc?'Confirm bankruptcy':'Declare bankruptcy'}</button>`}
+  else if(k==='auction'||UI.auc)m='Auction in progress.';
+  else if(k==='tradeAsk')m='A trade offer is waiting for an answer.';
+  else m=p.ai?`${p.name} is thinking…`:'';
   if(msg.textContent!==m)msg.textContent=m;
   if(A.dataset.k!==b){A.innerHTML=b;A.dataset.k=b}
-  if(UI.card){const html=`<div class="crd${UI.card.kind==='chest'?' y':''}"><h3>${UI.card.kind==='chance'?'Sattuma':'Yllätys'}</h3><p>${esc(UI.card.x)}</p>${UI.card.human?'<div class="acts"><button class="btn" data-a="ok">Selvä</button></div>':''}</div>`;if(cv.dataset.k!==html){cv.innerHTML=html;cv.dataset.k=html}cv.hidden=false}
+  if(UI.card){const html=`<div class="crd${UI.card.kind==='chest'?' y':''}"><h3>${UI.card.kind==='chance'?'Fortune':'Surprise'}</h3><p>${esc(UI.card.x)}</p>${UI.card.human?'<div class="acts"><button class="btn" data-a="ok">OK</button></div>':''}</div>`;if(cv.dataset.k!==html){cv.innerHTML=html;cv.dataset.k=html}cv.hidden=false}
   else{cv.hidden=true;cv.innerHTML='';cv.dataset.k=''}
 }
 function placeTokens(instant){
@@ -358,32 +413,42 @@ function placeTokens(instant){
 }
 function drawChart(){
   const svg=$('#chart'),W=Math.max(220,Math.round(svg.clientWidth||300)),H=150;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(!S||S.hist.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Käyrät piirtyvät kierrosten edetessä.</text>`;return}
+  if(!S||S.hist.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Lines appear as the rounds go by.</text>`;return}
   const h=S.hist,n=h.length,mx=Math.max(1,...h.flat()),L=6,R=W-82,top=10,bot=H-20,X=k=>L+(R-L)*k/(n-1),Y=v=>bot-(bot-top)*v/mx;
-  let out=`<line x1="${L}" x2="${R}" y1="${bot}" y2="${bot}" stroke="currentColor" opacity=".25"/><text x="${L}" y="${H-4}" font-size="12" fill="currentColor" opacity=".65">Kierros 1</text><text x="${R}" y="${H-4}" font-size="12" text-anchor="end" fill="currentColor" opacity=".65">${n}</text><text x="${L}" y="${top+2}" font-size="12" fill="currentColor" opacity=".65">${fmt(mx)}</text>`;
+  let out=`<line x1="${L}" x2="${R}" y1="${bot}" y2="${bot}" stroke="currentColor" opacity=".25"/><text x="${L}" y="${H-4}" font-size="12" fill="currentColor" opacity=".65">Round 1</text><text x="${R}" y="${H-4}" font-size="12" text-anchor="end" fill="currentColor" opacity=".65">${n}</text><text x="${L}" y="${top+2}" font-size="12" fill="currentColor" opacity=".65">${fmt(mx)}</text>`;
   const labs=[];
   S.players.forEach((p,j)=>{out+=`<polyline points="${h.map((r,k)=>X(k).toFixed(1)+','+Y(r[j]||0).toFixed(1)).join(' ')}" fill="none" stroke="${p.c}" stroke-width="2.5" stroke-linejoin="round"${p.out?' opacity=".35"':''}/>`;labs.push({y:Y(h[n-1][j]||0),p})});
   labs.sort((a,b)=>a.y-b.y);for(let k=1;k<labs.length;k++)if(labs[k].y-labs[k-1].y<14)labs[k].y=labs[k-1].y+14;
   labs.forEach(l=>out+=`<text x="${R+6}" y="${Math.min(H-4,l.y+4).toFixed(1)}" font-size="12" font-weight="700" fill="${l.p.c}">${esc(l.p.name.slice(0,11))}</text>`);
   svg.innerHTML=out;
 }
+function meme(i){
+  if(!sp().st)return;
+  const g=GR[T[i].g],m=MEME[g.k],st=$('#stage'),H=st.clientHeight;
+  const old=st.querySelector('.meme');if(old)old.remove();
+  let items='';
+  for(let k=0;k<16;k++){const it=m.it[k%m.it.length];items+=`<i class="mi${m.up?' up':''}" style="--x:${(Math.random()*92).toFixed(1)}%;--w:${(5+Math.random()*5).toFixed(1)}cqw;--d:${(1.4+Math.random()).toFixed(2)}s;--dl:${(Math.random()*.7).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--ty:${(m.up?-1:1)*(H+140)}px"><svg viewBox="0 0 40 40">${ITEM[it]}</svg></i>`}
+  const el=document.createElement('div');el.className='meme';el.setAttribute('aria-hidden','true');
+  el.innerHTML=items+`<div class="mcap">${flagSVG(g.k)}<span>${m.t}</span></div>`;
+  st.appendChild(el);setTimeout(()=>el.remove(),2700);
+}
 
-/* ---------- säännöt ---------- */
+/* ---------- rules ---------- */
 function hasSet(pi,g){return GRP[g].every(j=>S.pr[j].o===pi)}
 function canBuild(pi,i){const t=T[i],r=S.pr[i];if(t.t!=='prop'||r.o!==pi||r.h>=5||!hasSet(pi,t.g))return false;const g=GRP[t.g];if(g.some(j=>S.pr[j].m))return false;return r.h===Math.min(...g.map(j=>S.pr[j].h))&&S.players[pi].cash>=GR[t.g].h}
 function canSell(pi,i){const t=T[i],r=S.pr[i];return t.t==='prop'&&r.o===pi&&r.h>0&&r.h===Math.max(...GRP[t.g].map(j=>S.pr[j].h))}
 function canMort(pi,i){const t=T[i],r=S.pr[i];return !!r&&r.o===pi&&!r.m&&!(t.t==='prop'&&GRP[t.g].some(j=>S.pr[j].h))}
 const mv=i=>T[i].p/2,uv=i=>Math.ceil(T[i].p*.55);
 function canUnm(pi,i){const r=S.pr[i];return !!r&&r.o===pi&&r.m&&S.players[pi].cash>=uv(i)}
-function doBuild(p,i){p.cash-=GR[T[i].g].h;S.pr[i].h++;log(`${p.name} rakensi ${S.pr[i].h===5?'hotellin':'talon'}: ${T[i].n}.`)}
-function doSell(p,i){const r=S.pr[i];p.cash+=GR[T[i].g].h/2;r.h--;log(`${p.name} myi ${r.h===4?'hotellin':'talon'}: ${T[i].n}.`)}
-function doMort(p,i){S.pr[i].m=true;p.cash+=mv(i);log(`${p.name} panttasi kohteen ${T[i].n} (+${fmt(mv(i))}).`)}
-function doUnm(p,i){p.cash-=uv(i);S.pr[i].m=false;log(`${p.name} lunasti kohteen ${T[i].n} (−${fmt(uv(i))}).`)}
+function doBuild(p,i){p.cash-=GR[T[i].g].h;S.pr[i].h++;log(`${p.name} built a ${S.pr[i].h===5?'hotel':'house'} in ${T[i].n}.`)}
+function doSell(p,i){const r=S.pr[i];p.cash+=GR[T[i].g].h/2;r.h--;log(`${p.name} sold a ${r.h===4?'hotel':'house'} in ${T[i].n}.`)}
+function doMort(p,i){S.pr[i].m=true;p.cash+=mv(i);log(`${p.name} mortgaged ${T[i].n} (+${fmt(mv(i))}).`)}
+function doUnm(p,i){p.cash-=uv(i);S.pr[i].m=false;log(`${p.name} paid off the mortgage on ${T[i].n} (−${fmt(uv(i))}).`)}
 function rent(i,sum){
   const t=T[i],r=S.pr[i],o=r.o;
   if(t.t==='prop')return r.h?t.r[r.h]:t.r[0]*(hasSet(o,t.g)?2:1);
-  if(t.t==='port')return 25*2**(PORTS.filter(j=>S.pr[j].o===o).length-1);
-  return sum*(UTILS.every(j=>S.pr[j].o===o)?10:4);
+  if(t.t==='port')return PORTR[PORTS.filter(j=>S.pr[j].o===o).length-1];
+  return sum*(UTILS.every(j=>S.pr[j].o===o)?12:5);
 }
 const nextOf=(pos,L)=>L.find(j=>j>pos)??L[0];
 function manager(){
@@ -394,10 +459,10 @@ function manager(){
 }
 function manage(k,i){const m=manager();if(!m||S.pr[i].o!==m.i)return;if(!{b:canBuild,s:canSell,m:canMort,u:canUnm}[k](m.i,i))return;({b:doBuild,s:doSell,m:doMort,u:doUnm})[k](m,i);if(!S.rolled)save();render()}
 
-/* ---------- pelin kulku ---------- */
+/* ---------- game flow ---------- */
 async function run(){
   try{
-    while(!S.over){if(S.set.speed==='testi')await sleep(1);S.rolled=false;save();await turn();if(S.over)break;next()}
+    while(!S.over){if(S.set.speed==='test')await sleep(1);S.rolled=false;save();await turn();if(S.over)break;next()}
     end();
   }catch(e){if(e!==ABORT){console.error(e);window.__err=String(e&&e.stack||e)}}
 }
@@ -415,16 +480,16 @@ async function turn(){
     if(p.jail){
       const ch=p.ai?botJail(p):await wait('jail');
       if(p.ai)await sleep(sp().th);
-      if(ch==='pay'){if(!await pay(p,50,POT,'vapautus vankilasta'))return;p.jail=0;log(`${p.name} maksoi 50 € ja pääsi vapaaksi.`)}
-      else if(ch==='card'&&p.cards.length){const c=p.cards.shift();S.deck[c.kind].push(c.k);p.jail=0;log(`${p.name} käytti vapautuskortin.`)}
+      if(ch==='pay'){if(!await pay(p,JF,POT,'Jail fee'))return;p.jail=0;log(`${p.name} paid ${fmt(JF)} to get out of Jail.`)}
+      else if(ch==='card'&&p.cards.length){const c=p.cards.shift();S.deck[c.kind].push(c.k);p.jail=0;log(`${p.name} used a Jail card.`)}
       const [a,b]=await roll(p,false);
       if(!p.jail){if(a===b){S.dbl++;again=true}await go(p,a+b)}
-      else if(a===b){p.jail=0;log(`${p.name} heitti tuplat ja pääsi vapaaksi.`);await go(p,a+b)}
-      else if(p.jail>=3){log(`${p.name} ei saanut tuplia kolmannellakaan yrityksellä ja maksaa 50 €.`);if(!await pay(p,50,POT,'vapautus vankilasta'))return;p.jail=0;await go(p,a+b)}
-      else{p.jail++;log(`${p.name} ei saanut tuplia ja jää vankilaan.`);render()}
+      else if(a===b){p.jail=0;log(`${p.name} rolled doubles and got out of Jail.`);await go(p,a+b)}
+      else if(p.jail>=3){log(`${p.name} missed the third try and pays ${fmt(JF)}.`);if(!await pay(p,JF,POT,'Jail fee'))return;p.jail=0;await go(p,a+b)}
+      else{p.jail++;log(`${p.name} didn't roll doubles and stays in Jail.`);render()}
     }else{
       const [a,b]=await roll(p,true);
-      if(a===b){S.dbl++;if(S.dbl===3){log(`${p.name} heitti kolmet tuplat peräkkäin – suoraan vankilaan!`);await toJail(p);break}again=true}
+      if(a===b){S.dbl++;if(S.dbl===3){log(`${p.name} rolled doubles three times in a row. Straight to Jail!`);await toJail(p);break}again=true}
       await go(p,a+b);
     }
     if(p.jail)again=false;
@@ -436,26 +501,26 @@ async function roll(p,ask){
   if(ask){if(p.ai)await sleep(sp().th);else await wait('roll')}
   const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
   S.rolled=true;await animDice(a,b);
-  log(`${p.name} heitti ${a} + ${b} = ${a+b}${a===b?', tuplat!':'.'}`);
+  log(`${p.name} rolled ${a} + ${b} = ${a+b}${a===b?' (doubles!)':'.'}`);
   return [a,b];
 }
 async function animDice(a,b){
-  const d=sp().dc,D=[$('#d1'),$('#d2')];
-  if(d){D.forEach(x=>x.classList.add('rl'));const t0=Date.now();while(Date.now()-t0<d){setDie(D[0],1+Math.floor(Math.random()*6));setDie(D[1],1+Math.floor(Math.random()*6));await sleep(70)}D.forEach(x=>x.classList.remove('rl'))}
-  S.dice=[a,b];setDie(D[0],a);setDie(D[1],b);
+  const d=sp().dc,D=[$('#d1'),$('#d2')];S.dice=[a,b];
+  if(d){D.forEach((x,k)=>{const w=x.parentNode;w.style.setProperty('--rt',d+'ms');w.classList.remove('rl');void w.offsetWidth;w.classList.add('rl');setDie(x,[a,b][k],d+k*120)});await sleep(d+140);D.forEach(x=>x.parentNode.classList.remove('rl'))}
+  else{setDie(D[0],a);setDie(D[1],b)}
 }
 async function moveBy(p,n){
   const st=sp().st;
   for(let k=0;k<n;k++){
     p.pos=(p.pos+1)%40;
-    if(p.pos===0){const ex=k===n-1,x=ex&&S.set.go2?SAL*2:SAL;p.cash+=x;log(`${p.name} ${ex?'osui Lähtöön':'kulki Lähdön ohi'} ja sai ${fmt(x)}.`)}
+    if(p.pos===0){const ex=k===n-1,x=ex&&S.set.go2?SAL*2:SAL;p.cash+=x;log(`${p.name} ${ex?'landed on':'passed'} Start and collected ${fmt(x)}.`)}
     if(st){placeTokens();await sleep(st)}
   }
   render();
 }
 async function moveBack(p,n){const st=sp().st;for(let k=0;k<n;k++){p.pos=(p.pos+39)%40;if(st){placeTokens();await sleep(st)}}render()}
 const moveTo=(p,to)=>moveBy(p,(to-p.pos+40)%40||40);
-async function toJail(p){p.pos=10;p.jail=1;S.dbl=0;log(`${p.name} joutui vankilaan.`);render();await sleep(sp().th/2)}
+async function toJail(p){p.pos=10;p.jail=1;S.dbl=0;log(`${p.name} went to Jail.`);render();await sleep(sp().th/2)}
 function flash(i){const el=TILES[i];el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}
 async function land(p,sum,mod){
   const i=p.pos,t=T[i];if(sp().st)flash(i);
@@ -463,31 +528,32 @@ async function land(p,sum,mod){
     const r=S.pr[i];
     if(r.o<0)return offer(p,i);
     if(r.o===p.i)return;
-    if(r.m){log(`${t.n} on pantattu, joten vuokraa ei peritä.`);return}
+    if(r.m){log(`${t.n} is mortgaged, so no rent is due.`);return}
     let amt;
-    if(mod==='util10'){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);await animDice(a,b);amt=10*(a+b);log(`${p.name} heitti ${a+b}: maksettavaa 10 × ${a+b}.`)}
+    if(mod==='util10'){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);await animDice(a,b);amt=10*(a+b);log(`${p.name} rolled ${a+b} and owes 10 × ${a+b}.`)}
     else amt=rent(i,sum);
     if(mod==='port2')amt*=2;
     const o=S.players[r.o];
-    log(`${p.name} maksaa vuokraa ${fmt(amt)} pelaajalle ${o.name} (${t.n}).`);
-    await pay(p,amt,r.o,'vuokra, '+t.n);
+    log(`${p.name} pays ${fmt(amt)} rent to ${o.name} (${t.n}).`);
+    await pay(p,amt,r.o,'rent for '+t.n);
     return;
   }
-  if(t.t==='tax'){log(`${p.name} maksaa: ${t.n} ${fmt(t.a)}.`);await pay(p,t.a,POT,t.n.toLowerCase())}
+  if(t.t==='tax'){log(`${p.name} pays the ${t.n}: ${fmt(t.a)}.`);await pay(p,t.a,POT,t.n)}
   else if(t.t==='chance'||t.t==='chest')await card(p,t.t,sum);
   else if(t.t==='gojail'){await sleep(sp().th/2);await toJail(p)}
-  else if(t.t==='free'&&S.set.pot&&S.pot>0){log(`${p.name} sai Mökkiloma-potin: ${fmt(S.pot)}!`);p.cash+=S.pot;S.pot=0}
+  else if(t.t==='free'&&S.set.pot&&S.pot>0){log(`${p.name} collected the Cabin Break pot: ${fmt(S.pot)}!`);p.cash+=S.pot;S.pot=0}
   render();
 }
+function bought(i){if(T[i].t==='prop')meme(i)}
 async function offer(p,i){
   const t=T[i];let buy;
   if(p.ai){await sleep(sp().th);buy=botBuy(p,i)}else buy=await wait('buy',{i});
-  if(buy&&p.cash>=t.p){p.cash-=t.p;S.pr[i].o=p.i;log(`${p.name} osti kohteen ${t.n} hintaan ${fmt(t.p)}.`);render();return}
-  if(S.set.auction)await auction(i,p.i);else log(`${p.name} jätti kohteen ${t.n} ostamatta.`);
+  if(buy&&p.cash>=t.p){p.cash-=t.p;S.pr[i].o=p.i;log(`${p.name} bought ${t.n} for ${fmt(t.p)}.`);bought(i);render();await sleep(sp().th*1.5);return}
+  if(S.set.auction)await auction(i,p.i);else log(`${p.name} passed on ${t.n}.`);
 }
 async function card(p,kind,sum){
   const d=S.deck[kind],k=d.shift(),c=(kind==='chance'?CH:CC)[k];if(c.t!=='free')d.push(k);
-  log(`${p.name} nosti kortin (${kind==='chance'?'Sattuma':'Yllätys'}): ${c.x}`);
+  log(`${p.name} drew ${kind==='chance'?'Fortune':'Surprise'}: ${c.x}`);
   UI.card={kind,x:c.x,human:!p.ai};
   if(p.ai){render();await sleep(sp().th*2)}else await wait('card');
   UI.card=null;render();
@@ -496,12 +562,13 @@ async function card(p,kind,sum){
     case 'port':await moveTo(p,nextOf(p.pos,PORTS));await land(p,sum,'port2');break;
     case 'util':await moveTo(p,nextOf(p.pos,UTILS));await land(p,sum,'util10');break;
     case 'back':await moveBack(p,c.n);await land(p,sum);break;
+    case 'fwd':await moveBy(p,c.n);await land(p,sum);break;
     case 'jail':await toJail(p);break;
     case 'free':p.cards.push({kind,k});break;
-    case 'money':if(c.a>0)p.cash+=c.a;else await pay(p,-c.a,POT,'kortti');break;
-    case 'rep':{let h=0,H=0;OWN.forEach(i=>{const r=S.pr[i];if(r.o===p.i){if(r.h===5)H++;else h+=r.h}});const amt=h*c.h+H*c.H;if(amt)await pay(p,amt,POT,'korjaukset');else log(`${p.name} ei omista taloja, joten maksettavaa ei ole.`);break}
-    case 'payEach':for(const o of S.players){if(o.out||o===p)continue;if(!await pay(p,c.a,o.i,'kortti'))break}break;
-    case 'getEach':for(const o of S.players){if(o.out||o===p)continue;await pay(o,c.a,p.i,'synttärilahja')}break;
+    case 'money':if(c.a>0)p.cash+=c.a;else await pay(p,-c.a,POT,'card');break;
+    case 'rep':{let h=0,H=0;OWN.forEach(i=>{const r=S.pr[i];if(r.o===p.i){if(r.h===5)H++;else h+=r.h}});const amt=h*c.h+H*c.H;if(amt)await pay(p,amt,POT,'repairs');else log(`${p.name} owns no buildings, so there's nothing to pay.`);break}
+    case 'payEach':for(const o of S.players){if(o.out||o===p)continue;if(!await pay(p,c.a,o.i,'card'))break}break;
+    case 'getEach':for(const o of S.players){if(o.out||o===p)continue;await pay(o,c.a,p.i,'housewarming gift')}break;
   }
   render();
 }
@@ -518,8 +585,8 @@ async function humanDebt(p,amt,to,why){const r=await wait('debt',{p:p.i,amt,to,w
 async function bankrupt(p,to){
   OWN.forEach(i=>{const r=S.pr[i];if(r.o===p.i&&r.h){p.cash+=r.h*GR[T[i].g].h/2;r.h=0}});
   const cr=to>=0?S.players[to]:null;
-  if(cr&&!cr.out){cr.cash+=Math.max(0,p.cash);OWN.forEach(i=>{if(S.pr[i].o===p.i)S.pr[i].o=cr.i});cr.cards.push(...p.cards);log(`${p.name} meni konkurssiin! Omaisuus siirtyy pelaajalle ${cr.name}.`)}
-  else{OWN.forEach(i=>{const r=S.pr[i];if(r.o===p.i){r.o=-1;r.m=false;r.h=0}});p.cards.forEach(c=>S.deck[c.kind].push(c.k));log(`${p.name} meni konkurssiin! Omaisuus palautuu pankille.`)}
+  if(cr&&!cr.out){cr.cash+=Math.max(0,p.cash);OWN.forEach(i=>{if(S.pr[i].o===p.i)S.pr[i].o=cr.i});cr.cards.push(...p.cards);log(`${p.name} went bankrupt! Everything goes to ${cr.name}.`)}
+  else{OWN.forEach(i=>{const r=S.pr[i];if(r.o===p.i){r.o=-1;r.m=false;r.h=0}});p.cards.forEach(c=>S.deck[c.kind].push(c.k));log(`${p.name} went bankrupt! Everything returns to the bank.`)}
   Object.assign(p,{cards:[],cash:0,out:true,jail:0,outAt:++S.outN});
   if(S.players.filter(x=>!x.out).length<=1){S.over=true;S.reason='last'}
   render();await sleep(sp().th);
@@ -528,26 +595,26 @@ async function auction(i,starter){
   const t=T[i],n=S.players.length,act=[];
   for(let k=1;k<=n;k++){const j=(starter+k)%n;if(!S.players[j].out)act.push(j)}
   let bid=0,lead=-1,x=0;
-  log(`${t.n} huutokaupataan.`);
+  log(`${t.n} goes to auction.`);
   UI.auc={i,bid,lead,act:[...act],cur:-1,last:'',done:false};openModal('auction',aucView,true);
   while(act.length){
     if(act.length===1&&lead===act[0])break;
-    if(!act.some(j=>!S.players[j].ai)){const r=settle(act,bid,lead,i);bid=r.bid;lead=r.lead;UI.auc.last=lead>=0?`${S.players[lead].name} huusi ${fmt(bid)}.`:'Kukaan ei huutanut.';break}
+    if(!act.some(j=>!S.players[j].ai)){const r=settle(act,bid,lead,i);bid=r.bid;lead=r.lead;UI.auc.last=lead>=0?`${S.players[lead].name} bid ${fmt(bid)}.`:'Nobody bid.';break}
     x%=act.length;const j=act[x];
     if(j===lead){x++;continue}
     const pl=S.players[j];UI.auc.cur=j;renderModal();
     let v;
     if(pl.ai){await sleep(sp().th/2);v=botBid(pl,i,bid)}
     else v=await wait('auction',{j});
-    if(v==null||v<=bid||v>pl.cash){act.splice(x,1);UI.auc.last=`${pl.name} luopui.`}
-    else{bid=v;lead=j;x++;UI.auc.last=`${pl.name} huusi ${fmt(v)}.`}
+    if(v==null||v<=bid||v>pl.cash){act.splice(x,1);UI.auc.last=`${pl.name} dropped out.`}
+    else{bid=v;lead=j;x++;UI.auc.last=`${pl.name} bid ${fmt(v)}.`}
     Object.assign(UI.auc,{bid,lead,act:[...act]});renderModal();
   }
   Object.assign(UI.auc,{bid,lead,act:[...act],cur:-1,done:true});renderModal();
   await sleep(sp().th*2.5);
   closeModal('auction');UI.auc=null;
-  if(lead>=0){const w=S.players[lead];w.cash-=bid;S.pr[i].o=lead;log(`${w.name} voitti huutokaupan: ${t.n} hintaan ${fmt(bid)}.`)}
-  else log(`Kukaan ei huutanut kohdetta ${t.n}.`);
+  if(lead>=0){const w=S.players[lead];w.cash-=bid;S.pr[i].o=lead;log(`${w.name} won the auction: ${t.n} for ${fmt(bid)}.`);bought(i);render();await sleep(sp().th*1.5)}
+  else log(`Nobody bid on ${t.n}.`);
   render();
 }
 function settle(act,bid,lead,i){
@@ -559,7 +626,7 @@ function settle(act,bid,lead,i){
 }
 function end(){S.over=true;UI.wait=null;clearSave();render();openModal('over',overView)}
 
-/* ---------- botit ---------- */
+/* ---------- bots ---------- */
 const reserve=p=>p.ai==='easy'?40:p.ai==='hard'?160:110;
 function completes(pi,i){const t=T[i];return t.t==='prop'&&GRP[t.g].every(j=>j===i||S.pr[j].o===pi)}
 function blocks(pi,i){const t=T[i];if(t.t!=='prop')return false;const os=GRP[t.g].filter(j=>j!==i).map(j=>S.pr[j].o);return os.every(o=>o>=0&&o!==pi&&o===os[0])}
@@ -643,15 +710,15 @@ async function botTrade(p){
     const o={from:p.i,to:c.oi,give,get:[c.j],cg,ct:0};
     if(!validTrade(o)||score(p.i,o)-score(p.i)-cg<=0)continue;
     tries++;
-    log(`${p.name} tarjoaa kauppaa pelaajalle ${O.name}.`);
+    log(`${p.name} offers a trade to ${O.name}.`);
     let ok;
     if(O.ai)ok=botAccept(O,o);else{const pr=wait('tradeAsk',o);openModal('tradeAsk',taView,true);ok=await pr;closeModal('tradeAsk')}
     if(ok&&validTrade(o)){doTrade(o);render();return}
-    log(`${O.name} hylkäsi tarjouksen.`);
+    log(`${O.name} declined the offer.`);
   }
 }
 
-/* ---------- kaupankäynti ---------- */
+/* ---------- trading ---------- */
 function tradable(pi){return OWN.filter(i=>S.pr[i].o===pi&&!(T[i].t==='prop'&&GRP[T[i].g].some(j=>S.pr[j].h)))}
 function validTrade(o){
   const A=S.players[o.from],B=S.players[o.to];if(!A||!B||A.out||B.out||A===B)return false;
@@ -662,18 +729,19 @@ function validTrade(o){
 function doTrade(o){
   const A=S.players[o.from],B=S.players[o.to];
   o.give.forEach(i=>S.pr[i].o=B.i);o.get.forEach(i=>S.pr[i].o=A.i);A.cash+=o.ct-o.cg;B.cash+=o.cg-o.ct;
-  const L=(a,c)=>[...a.map(i=>T[i].n),...(c?[fmt(c)]:[])].join(', ')||'ei mitään';
-  log(`Kauppa: ${A.name} antoi ${L(o.give,o.cg)} ja sai ${L(o.get,o.ct)} pelaajalta ${B.name}.`);
+  const L=(a,c)=>[...a.map(i=>T[i].n),...(c?[fmt(c)]:[])].join(', ')||'nothing';
+  log(`Trade: ${A.name} gave ${L(o.give,o.cg)} and got ${L(o.get,o.ct)} from ${B.name}.`);
 }
+const tname=i=>`${T[i].t==='prop'?`<span class="fl">${flagSVG(GR[T[i].g].k)}</span>`:`<i class="dot" style="--gc:${gcol(i)}"></i>`}${esc(T[i].n)}${S.pr[i].m?' <small class="mut">mortgaged</small>':''}`;
 function tradeHTML(o){
   const A=S.players[o.from],B=S.players[o.to];
-  const L=(a,c)=>[...a.map(i=>`<div class="ti"><i class="dot" style="--gc:${gcol(i)}"></i>${esc(T[i].n)}${S.pr[i].m?' <small class="mut">pantattu</small>':''}</div>`),c?`<div class="ti"><b>${fmt(c)}</b></div>`:''].join('')||'<p class="mut">Ei mitään</p>';
-  return `<div class="tcols"><div><h3>${esc(A.name)} antaa</h3>${L(o.give,o.cg)}</div><div><h3>${esc(B.name)} antaa</h3>${L(o.get,o.ct)}</div></div>`;
+  const L=(a,c)=>[...a.map(i=>`<div class="ti">${tname(i)}</div>`),c?`<div class="ti"><b>${fmt(c)}</b></div>`:''].join('')||'<p class="mut">Nothing</p>';
+  return `<div class="tcols"><div><h3>${esc(A.name)} gives</h3>${L(o.give,o.cg)}</div><div><h3>${esc(B.name)} gives</h3>${L(o.get,o.ct)}</div></div>`;
 }
 function taView(){
-  const w=UI.wait;if(!w||w.kind!=='tradeAsk')return '<p class="mut">Odotetaan…</p>';
+  const w=UI.wait;if(!w||w.kind!=='tradeAsk')return '<p class="mut">Waiting…</p>';
   const o=w.data;
-  return `<h2>Kauppatarjous</h2><p><b>${esc(S.players[o.from].name)}</b> tarjoaa kauppaa pelaajalle <b>${esc(S.players[o.to].name)}</b>.</p>${tradeHTML(o)}<div class="acts"><button class="btn" data-ta="1">Hyväksy</button><button class="btn alt" data-ta="0">Hylkää</button></div>`;
+  return `<h2>Trade offer</h2><p><b>${esc(S.players[o.from].name)}</b> offers a trade to <b>${esc(S.players[o.to].name)}</b>.</p>${tradeHTML(o)}<div class="acts"><button class="btn" data-ta="1">Accept</button><button class="btn alt" data-ta="0">Decline</button></div>`;
 }
 function openTrade(){
   const m=manager();if(!m)return;
@@ -682,29 +750,29 @@ function openTrade(){
 }
 function tradeView(){
   const m=S.players[TR.from],o=S.players[TR.to];
-  if(TR.step==='confirm')return `<h2>Hyväksytkö kaupan?</h2><p>Anna laite pelaajalle <b>${esc(o.name)}</b>.</p>${tradeHTML(TR.o)}<div class="acts"><button class="btn" data-tc="1">Hyväksy</button><button class="btn alt" data-tc="0">Hylkää</button></div>`;
-  const list=(pi,arr,key)=>tradable(pi).map(i=>`<label class="ti"><input type="checkbox" data-${key}="${i}"${arr.includes(i)?' checked':''}><i class="dot" style="--gc:${gcol(i)}"></i>${esc(T[i].n)}${S.pr[i].m?' <small class="mut">pantattu</small>':''}</label>`).join('')||'<p class="mut">Ei vaihdettavia kohteita.</p>';
-  return `<h2>Kauppa</h2><div class="seg">${S.players.filter(p=>!p.out&&p.i!==m.i).map(p=>`<button class="pbtn${p.i===TR.to?' on':''}" data-to="${p.i}">${tokSVG(p.tok)}${esc(p.name)}</button>`).join('')}</div>
-<div class="tcols"><div><h3>${esc(m.name)} antaa</h3>${list(m.i,TR.give,'g')}<label class="money">Rahaa (sinulla ${fmt(m.cash)})<input type="number" id="tCg" min="0" max="${m.cash}" step="10" value="${TR.cg}"></label></div>
-<div><h3>${esc(o.name)} antaa</h3>${list(o.i,TR.get,'r')}<label class="money">Rahaa (hänellä ${fmt(o.cash)})<input type="number" id="tCt" min="0" max="${o.cash}" step="10" value="${TR.ct}"></label></div></div>
-${TR.res?`<p class="res">${esc(TR.res)}</p>`:''}<p class="mut">Taloja sisältäviä ryhmiä ei voi vaihtaa. Myy talot ensin.</p>
-<div class="acts"><button class="btn" id="tGo">Tee tarjous</button><button class="btn alt" data-close>Sulje</button></div>`;
+  if(TR.step==='confirm')return `<h2>Accept this trade?</h2><p>Hand the device to <b>${esc(o.name)}</b>.</p>${tradeHTML(TR.o)}<div class="acts"><button class="btn" data-tc="1">Accept</button><button class="btn alt" data-tc="0">Decline</button></div>`;
+  const list=(pi,arr,key)=>tradable(pi).map(i=>`<label class="ti"><input type="checkbox" data-${key}="${i}"${arr.includes(i)?' checked':''}>${tname(i)}</label>`).join('')||'<p class="mut">No tradable properties.</p>';
+  return `<h2>Trade</h2><div class="seg">${S.players.filter(p=>!p.out&&p.i!==m.i).map(p=>`<button class="pbtn${p.i===TR.to?' on':''}" data-to="${p.i}">${tokSVG(p.tok)}${esc(p.name)}</button>`).join('')}</div>
+<div class="tcols"><div><h3>${esc(m.name)} gives</h3>${list(m.i,TR.give,'g')}<label class="money">Cash (you have ${fmt(m.cash)})<input type="number" id="tCg" min="0" max="${m.cash}" step="10" value="${TR.cg}"></label></div>
+<div><h3>${esc(o.name)} gives</h3>${list(o.i,TR.get,'r')}<label class="money">Cash (they have ${fmt(o.cash)})<input type="number" id="tCt" min="0" max="${o.cash}" step="10" value="${TR.ct}"></label></div></div>
+${TR.res?`<p class="res">${esc(TR.res)}</p>`:''}<p class="mut">Countries with houses can't be traded. Sell the houses first.</p>
+<div class="acts"><button class="btn" id="tGo">Send offer</button><button class="btn alt" data-close>Close</button></div>`;
 }
 function sendTrade(){
-  const m=manager();if(!m||m.i!==TR.from){TR.res='Kauppaa voi tehdä vain omalla vuorollaan.';return renderModal()}
+  const m=manager();if(!m||m.i!==TR.from){TR.res='You can only trade on your own turn.';return renderModal()}
   const o={from:TR.from,to:TR.to,give:[...TR.give],get:[...TR.get],cg:Math.max(0,Math.floor(+TR.cg||0)),ct:Math.max(0,Math.floor(+TR.ct||0))};
-  if(!validTrade(o)){TR.res='Tarkista tarjous: valitse jotain vaihdettavaa, eikä rahaa voi tarjota enempää kuin pelaajalla on.';return renderModal()}
+  if(!validTrade(o)){TR.res='Check the offer: pick something to trade, and nobody can give more cash than they have.';return renderModal()}
   const B=S.players[o.to];
-  if(B.ai){if(botAccept(B,o)){doTrade(o);Object.assign(TR,{give:[],get:[],cg:0,ct:0,res:`${B.name} hyväksyi kaupan!`});if(!S.rolled)save()}else TR.res=`${B.name} hylkäsi tarjouksen. Kokeile houkuttelevampaa tarjousta.`;render();return renderModal()}
+  if(B.ai){if(botAccept(B,o)){doTrade(o);Object.assign(TR,{give:[],get:[],cg:0,ct:0,res:`${B.name} accepted the trade!`});if(!S.rolled)save()}else TR.res=`${B.name} declined. Try a better offer.`;render();return renderModal()}
   TR.o=o;TR.step='confirm';renderModal();
 }
 function confirmTrade(yes){
   const o=TR.o,B=S.players[o.to];TR.step='edit';
-  if(yes&&validTrade(o)){doTrade(o);Object.assign(TR,{give:[],get:[],cg:0,ct:0,res:`${B.name} hyväksyi kaupan!`});if(!S.rolled)save()}else TR.res=`${B.name} hylkäsi tarjouksen.`;
+  if(yes&&validTrade(o)){doTrade(o);Object.assign(TR,{give:[],get:[],cg:0,ct:0,res:`${B.name} accepted the trade!`});if(!S.rolled)save()}else TR.res=`${B.name} declined the trade.`;
   render();renderModal();
 }
 
-/* ---------- ikkunat ---------- */
+/* ---------- dialogs ---------- */
 function openModal(kind,view,locked){UI.modal={kind,view,locked:!!locked};$('#ovl').hidden=false;renderModal()}
 function renderModal(){if(UI.modal)$('#box').innerHTML=UI.modal.view()}
 function closeModal(kind){if(!UI.modal||(kind&&UI.modal.kind!==kind))return;UI.modal=null;$('#ovl').hidden=true;$('#box').innerHTML=''}
@@ -713,75 +781,75 @@ function propView(){
   const i=UI.pi,t=T[i];
   if(!own(t)){
     const pot=S&&S.set.pot;
-    const txt={start:`Saat ${fmt(SAL)} aina, kun kuljet Lähdön ohi.${S&&S.set.go2?` Tasan Lähtöön osuessa saat ${fmt(SAL*2)}.`:''}`,jail:'Täällä voi myös vain vierailla. Vankilasta pääsee heittämällä tuplat, maksamalla 50 € tai vapautuskortilla. Kolmannen epäonnistuneen yrityksen jälkeen on maksettava.',free:pot?`Lepohetki mökillä. Verot ja sakot kertyvät pottiin, jonka saa tähän ruutuun osuva. Potissa nyt ${fmt(S.pot)}.`:'Lepohetki mökillä. Täällä ei tapahdu mitään.',gojail:'Siirry suoraan vankilaan. Lähdön ohi kulkemisesta ei saa palkkaa.',tax:`Maksa ${fmt(t.a)}.${pot?' Summa menee Mökkiloma-pottiin.':''}`,chance:'Nosta Sattuma-kortti ja tee niin kuin siinä lukee.',chest:'Nosta Yllätys-kortti ja tee niin kuin siinä lukee.'}[t.t];
+    const txt={start:`Collect ${fmt(SAL)} every time you pass Start.${S&&S.set.go2?` Land exactly on Start to collect ${fmt(SAL*2)}.`:''}`,jail:`You can also just visit. Leave Jail by rolling doubles, paying ${fmt(JF)} or using a Jail card. After the third failed try you have to pay.`,free:pot?`Relax at the cabin. Taxes and fines go into a pot, and the next player to land here collects it. Pot now: ${fmt(S.pot)}.`:'Relax at the cabin. Nothing happens here.',gojail:"Go straight to Jail. You don't collect your salary for passing Start.",tax:`Pay ${fmt(t.a)}.${pot?' The money goes into the Cabin Break pot.':''}`,chance:'Draw a Fortune card and do what it says.',chest:'Draw a Surprise card and do what it says.'}[t.t];
     const col={start:'#1aa877',free:'#1593a8',chance:'#ff4d6d',chest:'#c9a227',gojail:'#e0405e'}[t.t]||'#41545e';
-    return `<div class="pc" style="--gc:${col}"><div class="hd"><h3>${t.n}</h3></div><p>${txt}</p></div><div class="acts"><button class="btn alt" data-close>Sulje</button></div>`;
+    return `<div class="pc" style="--gc:${col}"><div class="hd"><h3>${t.n}</h3></div><p>${txt}</p></div><div class="acts"><button class="btn alt" data-close>Close</button></div>`;
   }
   const r=S?S.pr[i]:{o:-1,h:0,m:false},o=r.o>=0?S.players[r.o]:null;
   let rows='';
-  if(t.t==='prop'){const full=!!o&&hasSet(r.o,t.g),lv=r.h?r.h+1:full?1:0;rows=[['Vuokra',t.r[0]],['Koko ryhmä samalla omistajalla',t.r[0]*2],['1 talo',t.r[1]],['2 taloa',t.r[2]],['3 taloa',t.r[3]],['4 taloa',t.r[4]],['Hotelli',t.r[5]]].map((x,k)=>`<tr class="${o&&k===lv?'now':''}"><td>${x[0]}</td><td>${fmt(x[1])}</td></tr>`).join('')+`<tr><td>Talon hinta</td><td>${fmt(GR[t.g].h)}</td></tr>`}
-  else if(t.t==='port'){const n=o?PORTS.filter(j=>S.pr[j].o===r.o).length:0;rows=[1,2,3,4].map(k=>`<tr class="${k===n?'now':''}"><td>${k} ${k>1?'satamaa':'satama'}</td><td>${fmt(25*2**(k-1))}</td></tr>`).join('')}
-  else{const n=o?UTILS.filter(j=>S.pr[j].o===r.o).length:0;rows=`<tr class="${n===1?'now':''}"><td>Yksi laitos</td><td>4 × silmäluku</td></tr><tr class="${n===2?'now':''}"><td>Molemmat laitokset</td><td>10 × silmäluku</td></tr>`}
-  rows+=`<tr><td>Panttiarvo</td><td>${fmt(mv(i))}</td></tr>`;
-  const kind=t.t==='prop'?'Kaupunki':t.t==='port'?'Satama':'Laitos';
-  const st=o?`Omistaja: ${esc(o.name)}${r.m?' · pantattu':''}${r.h?' · '+(r.h===5?'hotelli':r.h+(r.h>1?' taloa':' talo')):''}`:'Vapaana';
+  if(t.t==='prop'){const full=!!o&&hasSet(r.o,t.g),lv=r.h?r.h+1:full?1:0;rows=[['Rent',t.r[0]],['Whole country owned',t.r[0]*2],['1 house',t.r[1]],['2 houses',t.r[2]],['3 houses',t.r[3]],['4 houses',t.r[4]],['Hotel',t.r[5]]].map((x,k)=>`<tr class="${o&&k===lv?'now':''}"><td>${x[0]}</td><td>${fmt(x[1])}</td></tr>`).join('')+`<tr><td>House cost</td><td>${fmt(GR[t.g].h)}</td></tr>`}
+  else if(t.t==='port'){const n=o?PORTS.filter(j=>S.pr[j].o===r.o).length:0;rows=[1,2,3,4].map(k=>`<tr class="${k===n?'now':''}"><td>${k} ${k>1?'harbors':'harbor'}</td><td>${fmt(PORTR[k-1])}</td></tr>`).join('')}
+  else{const n=o?UTILS.filter(j=>S.pr[j].o===r.o).length:0;rows=`<tr class="${n===1?'now':''}"><td>One utility</td><td>5 × dice</td></tr><tr class="${n===2?'now':''}"><td>Both utilities</td><td>12 × dice</td></tr>`}
+  rows+=`<tr><td>Mortgage value</td><td>${fmt(mv(i))}</td></tr>`;
+  const kind=t.t==='prop'?`City in ${GR[t.g].n}`:t.t==='port'?'Harbor':'Utility';
+  const st=o?`Owner: ${esc(o.name)}${r.m?' · mortgaged':''}${r.h?' · '+(r.h===5?'hotel':r.h+(r.h>1?' houses':' house')):''}`:'For sale';
   const m=manager();let acts='',hint='';
   if(m&&r.o===m.i){
     const Bt=(k,f,l,alt)=>`<button class="btn${alt?' alt':''}" data-mg="${k}"${f(m.i,i)?'':' disabled'}>${l}</button>`;
-    if(t.t==='prop'){acts+=Bt('b',canBuild,`${r.h===4?'Rakenna hotelli':'Rakenna talo'} −${fmt(GR[t.g].h)}`)+Bt('s',canSell,`Myy ${r.h===5?'hotelli':'talo'} +${fmt(GR[t.g].h/2)}`,1);if(!hasSet(m.i,t.g))hint='<p class="mut">Taloja voi rakentaa, kun omistat ryhmän kaikki kaupungit eikä niistä yksikään ole pantattu.</p>'}
-    acts+=r.m?Bt('u',canUnm,`Lunasta −${fmt(uv(i))}`):Bt('m',canMort,`Panttaa +${fmt(mv(i))}`,1);
+    if(t.t==='prop'){acts+=Bt('b',canBuild,`${r.h===4?'Build hotel':'Build house'} −${fmt(GR[t.g].h)}`)+Bt('s',canSell,`Sell ${r.h===5?'hotel':'house'} +${fmt(GR[t.g].h/2)}`,1);if(!hasSet(m.i,t.g))hint=`<p class="mut">You can build once you own every city in ${GR[t.g].n} and none of them is mortgaged.</p>`}
+    acts+=r.m?Bt('u',canUnm,`Pay off −${fmt(uv(i))}`):Bt('m',canMort,`Mortgage +${fmt(mv(i))}`,1);
   }
-  return `<div class="pc" style="--gc:${gcol(i)}"><div class="hd"><small>${kind} · ${fmt(t.p)}</small><h3>${t.n}</h3></div><p>${st}</p><table>${rows}</table></div>${hint}<div class="acts">${acts}<button class="btn alt" data-close>Sulje</button></div>`;
+  return `<div class="pc" style="--gc:${gcol(i)}"><div class="hd"><small>${kind} · ${fmt(t.p)}</small><h3>${t.t==='prop'?flagSVG(GR[t.g].k):''}${t.n}</h3></div><p>${st}</p><table>${rows}</table></div>${hint}<div class="acts">${acts}<button class="btn alt" data-close>Close</button></div>`;
 }
 function aucView(){
   const a=UI.auc;if(!a)return '';
   const t=T[a.i],w=UI.wait&&UI.wait.kind==='auction'?UI.wait:null,lead=a.lead>=0?S.players[a.lead]:null;
-  let h=`<h2>Huutokauppa: ${t.n}</h2><p class="mut">Listahinta ${fmt(t.p)} · panttiarvo ${fmt(mv(a.i))}</p><p class="big">${a.bid?fmt(a.bid):'Ei vielä huutoja'}</p><p>${lead?(a.done?'Voittaja: ':'Johdossa: ')+'<b>'+esc(lead.name)+'</b>':a.done?'Kukaan ei huutanut.':'Aloita huutaminen.'}</p>`;
+  let h=`<h2>Auction: ${t.n}</h2><p class="mut">List price ${fmt(t.p)} · mortgage value ${fmt(mv(a.i))}</p><p class="big">${a.bid?fmt(a.bid):'No bids yet'}</p><p>${lead?(a.done?'Winner: ':'Leading: ')+'<b>'+esc(lead.name)+'</b>':a.done?'Nobody bid.':'Start the bidding.'}</p>`;
   h+=`<ul class="aul">${S.players.filter(p=>!p.out).map(p=>`<li class="${a.act.includes(p.i)?'':'off'}">${tokSVG(p.tok)}${esc(p.name)}</li>`).join('')}</ul>`;
   if(a.last)h+=`<p class="mut">${esc(a.last)}</p>`;
-  if(w){const p=S.players[w.data.j];h+=`<p><b>${esc(p.name)}</b>, sinun vuorosi huutaa. Rahaa ${fmt(p.cash)}.</p><div class="acts">${[10,50,100].map(n=>`<button class="btn" data-bid="${a.bid+n}"${a.bid+n>p.cash?' disabled':''}>${fmt(a.bid+n)}</button>`).join('')}<button class="btn alt" data-bid="x">Luovu</button></div>`}
-  else if(!a.done&&a.cur>=0)h+=`<p class="mut">${esc(S.players[a.cur].name)} miettii…</p>`;
+  if(w){const p=S.players[w.data.j];h+=`<p><b>${esc(p.name)}</b>, it's your turn to bid. Cash: ${fmt(p.cash)}.</p><div class="acts">${[10,50,100].map(n=>`<button class="btn" data-bid="${a.bid+n}"${a.bid+n>p.cash?' disabled':''}>${fmt(a.bid+n)}</button>`).join('')}<button class="btn alt" data-bid="x">Drop out</button></div>`}
+  else if(!a.done&&a.cur>=0)h+=`<p class="mut">${esc(S.players[a.cur].name)} is thinking…</p>`;
   return h;
 }
 function overView(){
   const rk=[...S.players].sort((a,b)=>(a.out-b.out)||(a.out?b.outAt-a.outAt:nw(b)-nw(a))),w=rk[0],mx=Math.max(1,...rk.map(nw));
-  return `<h2>${esc(w.name)} voitti!</h2><p class="mut">${S.reason==='limit'?'Kierrosraja täyttyi, joten varakkain pelaaja voittaa.':'Kaikki muut menivät konkurssiin.'} Peli kesti ${S.reason==='limit'?S.set.limit:S.round} kierrosta.</p>
-${rk.map((p,k)=>`<div class="rk" style="--pc:${p.c}">${tokSVG(p.tok)}<div><b>${k+1}. ${esc(p.name)}</b> <span class="mut">${p.out?'konkurssi':fmt(nw(p))}</span></div><div class="bar" style="width:${p.out?2:Math.max(2,nw(p)/mx*100).toFixed(1)}%"></div></div>`).join('')}
-<div class="acts"><button class="btn" data-new>Uusi peli</button><button class="btn alt" data-close>Katso lautaa</button></div>`;
+  return `<h2>${esc(w.name)} wins!</h2><p class="mut">${S.reason==='limit'?'The round limit was reached, so the richest player wins.':'Everyone else went bankrupt.'} The game lasted ${S.reason==='limit'?S.set.limit:S.round} rounds.</p>
+${rk.map((p,k)=>`<div class="rk" style="--pc:${p.c}">${tokSVG(p.tok)}<div><b>${k+1}. ${esc(p.name)}</b> <span class="mut">${p.out?'bankrupt':fmt(nw(p))}</span></div><div class="bar" style="width:${p.out?2:Math.max(2,nw(p)/mx*100).toFixed(1)}%"></div></div>`).join('')}
+<div class="acts"><button class="btn" data-new>New game</button><button class="btn alt" data-close>View board</button></div>`;
 }
-function rulesView(){return `<h2>Säännöt</h2><ol class="rules">
-<li>Heitä kahta noppaa ja siirry myötäpäivään. Joka kerta, kun kuljet Lähdön ohi, saat ${fmt(SAL)}.</li>
-<li>Kun osut vapaaseen kaupunkiin, satamaan tai laitokseen, voit ostaa sen. Jos et osta, kohde menee huutokauppaan, johon kaikki voivat osallistua.</li>
-<li>Toisen omistamassa kohteessa maksat vuokraa. Kun omistat ryhmän kaikki kaupungit, perusvuokra tuplaantuu ja voit rakentaa taloja.</li>
-<li>Rakenna tasaisesti: ryhmän jokaisessa kaupungissa on oltava yhtä monta taloa ennen kuin lisäät seuraavan. Neljän talon jälkeen tulee hotelli.</li>
-<li>Satamien vuokra on 25, 50, 100 tai 200 € sen mukaan, montako satamaa omistajalla on. Laitoksessa maksat 4 × silmäluvun, tai 10 ×, jos omistajalla on molemmat.</li>
-<li>Tuplat antavat uuden heiton. Kolmet tuplat peräkkäin vievät vankilaan.</li>
-<li>Vankilasta pääset heittämällä tuplat, maksamalla 50 € tai vapautuskortilla. Kolmannen epäonnistuneen yrityksen jälkeen on maksettava.</li>
-<li>Panttaamalla saat puolet kohteen hinnasta. Pantatusta kohteesta ei peritä vuokraa, ja lunastus maksaa 10 % enemmän.</li>
-<li>Voit käydä kauppaa kohteilla ja rahalla omalla vuorollasi. Botit arvioivat tarjoukset itse ja tekevät joskus omia tarjouksiaan.</li>
-<li>Jos et pysty maksamaan, menet konkurssiin. Viimeinen jäljelle jäänyt voittaa. Jos kierrosraja on käytössä, varakkain voittaa sen täyttyessä.</li>
-</ol><p class="mut">Välilyönti painaa laudan keskellä olevaa pääpainiketta. Peli tallentuu tähän selaimeen jokaisen vuoron alussa.</p><div class="acts"><button class="btn" data-close>Selvä</button></div>`}
+function rulesView(){return `<h2>Rules</h2><ol class="rules">
+<li>Roll two dice and move clockwise. Every time you pass Start, you collect ${fmt(SAL)}.</li>
+<li>When you land on a city, harbor or utility nobody owns, you can buy it. If you don't, it goes to an auction where everyone can bid.</li>
+<li>On someone else's property you pay rent. Each country is a color group. Own every city in a country and its base rent doubles, and you can start building houses.</li>
+<li>Build evenly: every city in the country needs the same number of houses before you add the next one. After four houses comes a hotel.</li>
+<li>Harbor rent is ${PORTR.map(fmt).join(', ')} depending on how many harbors the owner has. At a utility you pay 5 × the dice, or 12 × if the owner has both.</li>
+<li>Doubles give you another roll. Three doubles in a row send you to Jail.</li>
+<li>Leave Jail by rolling doubles, paying ${fmt(JF)} or using a Jail card. After the third failed try you have to pay.</li>
+<li>Mortgaging gives you half the price. Mortgaged properties collect no rent, and paying off a mortgage costs 10% extra.</li>
+<li>Trade properties and cash on your own turn. Bots judge offers themselves and sometimes make their own.</li>
+<li>If you can't pay, you go bankrupt. The last player standing wins. With a round limit, the richest player wins when it runs out.</li>
+</ol><p class="mut">The space bar presses the main button in the middle of the board. The game saves in this browser at the start of every turn.</p><div class="acts"><button class="btn" data-close>Got it</button></div>`}
 
-/* ---------- uusi peli ---------- */
-const DEF={players:[{name:'Sinä',tok:'karhu',ai:''},{name:'Kettu',tok:'kettu',ai:'normal'},{name:'Pöllö',tok:'pollo',ai:'normal'},{name:'Norppa',tok:'norppa',ai:'normal'}],set:{cash:1500,limit:0,speed:'normaali',auction:true,pot:true,go2:false}};
-let SET=(()=>{try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&Array.isArray(s.players)&&s.players.length>=2&&s.set)return s}catch(e){}return JSON.parse(JSON.stringify(DEF))})();
+/* ---------- new game ---------- */
+const DEF={players:[{name:'You',tok:'karhu',ai:''},{name:'Fox',tok:'kettu',ai:'normal'},{name:'Owl',tok:'pollo',ai:'normal'},{name:'Seal',tok:'norppa',ai:'normal'}],set:{cash:1500,limit:0,speed:'normal',auction:true,pot:true,go2:false}};
+let SET=(()=>{try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&Array.isArray(s.players)&&s.players.length>=2&&s.set&&SPD[s.set.speed])return s}catch(e){}return JSON.parse(JSON.stringify(DEF))})();
 function openSetup(){if(!S)SAVED=SAVED||loadLocal();openModal('setup',setupView)}
 function setupView(){
   const P=SET.players,o=(v,l,c)=>`<option value="${v}"${String(c)===String(v)?' selected':''}>${l}</option>`;
-  return `<h2>Uusi peli</h2><p class="mut">Pelaa kavereita vastaan samalla laitteella tai botteja vastaan. Napauta hahmoa vaihtaaksesi sen.${S&&!S.over?' Käynnissä oleva peli päättyy.':''}</p>
-${P.map((p,k)=>`<div class="prow"><button class="tb" data-tok="${k}" aria-label="Vaihda pelaajan ${k+1} hahmo">${tokSVG(p.tok)}</button><input type="text" id="pn${k}" data-pn="${k}" maxlength="16" value="${esc(p.name)}" aria-label="Pelaajan ${k+1} nimi"><select id="pt${k}" data-pt="${k}" aria-label="Pelaajan ${k+1} tyyppi">${o('','Ihminen',p.ai)}${o('easy','Botti: helppo',p.ai)}${o('normal','Botti: normaali',p.ai)}${o('hard','Botti: vaikea',p.ai)}</select>${P.length>2?`<button class="x" data-rm="${k}" aria-label="Poista pelaaja ${k+1}">×</button>`:'<span></span>'}</div>`).join('')}
-${P.length<6?'<button class="btn alt" id="addP">Lisää pelaaja</button>':''}
-<h3>Asetukset</h3><div class="opts">
-<label>Aloitusraha<select id="oCash">${[1000,1500,2000,2500].map(v=>o(v,fmt(v),SET.set.cash)).join('')}</select></label>
-<label>Pelin pituus<select id="oLim">${[[0,'Rajaton'],[20,'20 kierrosta'],[40,'40 kierrosta'],[60,'60 kierrosta'],[100,'100 kierrosta']].map(([v,l])=>o(v,l,SET.set.limit)).join('')}</select></label>
-<label>Nopeus<select id="oSpd">${['hidas','normaali','nopea'].map(v=>o(v,v[0].toUpperCase()+v.slice(1),SET.set.speed)).join('')}</select></label>
-<label class="ck"><input type="checkbox" id="oAuc"${SET.set.auction?' checked':''}>Huutokaupat</label>
-<label class="ck"><input type="checkbox" id="oPot"${SET.set.pot?' checked':''}>Verot ja sakot Mökkiloma-pottiin</label>
-<label class="ck"><input type="checkbox" id="oGo2"${SET.set.go2?' checked':''}>Tasan Lähtöön osuessa ${fmt(SAL*2)}</label></div>
-<div class="acts"><button class="btn" id="go">Aloita peli</button>${SAVED&&!S?'<button class="btn alt" id="cont">Jatka tallennettua peliä</button>':''}<button class="btn alt" data-close>Peruuta</button></div>`;
+  return `<h2>New game</h2><p class="mut">Play against friends on this device or against bots. Tap a character to change it.${S&&!S.over?' The current game will end.':''}</p>
+${P.map((p,k)=>`<div class="prow"><button class="tb" data-tok="${k}" aria-label="Change player ${k+1}'s character">${tokSVG(p.tok)}</button><input type="text" id="pn${k}" data-pn="${k}" maxlength="16" value="${esc(p.name)}" aria-label="Player ${k+1} name"><select id="pt${k}" data-pt="${k}" aria-label="Player ${k+1} type">${o('','Human',p.ai)}${o('easy','Bot: easy',p.ai)}${o('normal','Bot: normal',p.ai)}${o('hard','Bot: hard',p.ai)}</select>${P.length>2?`<button class="x" data-rm="${k}" aria-label="Remove player ${k+1}">×</button>`:'<span></span>'}</div>`).join('')}
+${P.length<6?'<button class="btn alt" id="addP">Add player</button>':''}
+<h3>Settings</h3><div class="opts">
+<label>Starting cash<select id="oCash">${[1000,1500,2000,2500].map(v=>o(v,fmt(v),SET.set.cash)).join('')}</select></label>
+<label>Game length<select id="oLim">${[[0,'Unlimited'],[20,'20 rounds'],[40,'40 rounds'],[60,'60 rounds'],[100,'100 rounds']].map(([v,l])=>o(v,l,SET.set.limit)).join('')}</select></label>
+<label>Speed<select id="oSpd">${['slow','normal','fast'].map(v=>o(v,v[0].toUpperCase()+v.slice(1),SET.set.speed)).join('')}</select></label>
+<label class="ck"><input type="checkbox" id="oAuc"${SET.set.auction?' checked':''}>Auctions</label>
+<label class="ck"><input type="checkbox" id="oPot"${SET.set.pot?' checked':''}>Taxes and fines go to the Cabin Break pot</label>
+<label class="ck"><input type="checkbox" id="oGo2"${SET.set.go2?' checked':''}>Landing exactly on Start pays ${fmt(SAL*2)}</label></div>
+<div class="acts"><button class="btn" id="go">Start game</button>${SAVED&&!S?'<button class="btn alt" id="cont">Continue saved game</button>':''}<button class="btn alt" data-close>Cancel</button></div>`;
 }
 function startGame(){
-  const P=SET.players.map((p,k)=>({...p,name:(p.name||'').trim()||(TOK.find(t=>t.id===p.tok)||{}).n||'Pelaaja '+(k+1)}));
+  const P=SET.players.map((p,k)=>({...p,name:(p.name||'').trim()||(TOK.find(t=>t.id===p.tok)||{}).n||'Player '+(k+1)}));
   try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}
   closeModal();newGame({players:P,set:{...SET.set}});
 }
@@ -790,22 +858,22 @@ function newGame(cfg){
   const sh=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
   S={set:cfg.set,players:cfg.players.map((p,i)=>({i,name:p.name,tok:p.tok,c:tokC(p.tok),ai:p.ai||'',cash:cfg.set.cash,pos:0,jail:0,cards:[],out:false,outAt:0})),pr:T.map(t=>own(t)?{o:-1,h:0,m:false}:null),turn:0,round:1,pot:0,dice:[5,2],dbl:0,rolled:false,deck:{chance:sh([...CH.keys()]),chest:sh([...CC.keys()])},log:[],hist:[],asked:{},over:false,outN:0,reason:''};
   S.hist.push(S.players.map(nw));
-  log(`Peli alkoi! ${S.players[0].name} aloittaa.`);
+  log(`Game started! ${S.players[0].name} goes first.`);
   afterLoad();
 }
-function abortAll(){GEN++;if(UI.wait){const w=UI.wait;UI.wait=null;w.rej(ABORT)}Object.assign(UI,{card:null,auc:null,bkc:false});closeModal();$('#tokens').innerHTML='';document.querySelectorAll('.die').forEach(d=>d.classList.remove('rl'))}
+function abortAll(){GEN++;if(UI.wait){const w=UI.wait;UI.wait=null;w.rej(ABORT)}Object.assign(UI,{card:null,auc:null,bkc:false});closeModal();$('#tokens').innerHTML='';document.querySelectorAll('.dw').forEach(d=>d.classList.remove('rl'));const mm=$('#stage .meme');if(mm)mm.remove()}
 function afterLoad(){setDie($('#d1'),S.dice[0]);setDie($('#d2'),S.dice[1]);placeTokens(true);drawChart();render();run()}
-function resume(s){abortAll();S=s;S.log.unshift('Peli jatkuu tallennuksesta.');afterLoad()}
+function resume(s){abortAll();S=s;S.log.unshift('Game resumed from save.');afterLoad()}
 function save(){if(!S||S.over)return;LAST=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(LAST))}catch(e){}}
-function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.players&&s.pr?s:null}catch(e){return null}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.players&&s.pr&&s.pr.length===40?s:null}catch(e){return null}}
 function clearSave(){LAST=null;SAVED=null;try{localStorage.removeItem(KEY)}catch(e){}}
 
-/* ---------- tapahtumat ---------- */
+/* ---------- events ---------- */
 function bind(){
   $('#bNew').onclick=openSetup;
   $('#bRules').onclick=()=>openModal('rules',rulesView);
   $('#bTrade').onclick=openTrade;
-  $('#bSpd').onclick=()=>{const o=['hidas','normaali','nopea'],c=S?S.set.speed:SET.set.speed,n=o[(o.indexOf(c)+1)%3];if(S)S.set.speed=n;SET.set.speed=n;try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}render()};
+  $('#bSpd').onclick=()=>{const o=['slow','normal','fast'],c=S?S.set.speed:SET.set.speed,n=o[(o.indexOf(c)+1)%3];if(S)S.set.speed=n;SET.set.speed=n;try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}render()};
   $('#stage').addEventListener('click',e=>{
     const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
     const a=b.dataset.a,k=UI.wait&&UI.wait.kind;
@@ -853,12 +921,12 @@ function bind(){
   const ro=new ResizeObserver(()=>{if(S)placeTokens(true);drawChart()});ro.observe($('#board'));ro.observe($('#chart'));
 }
 function boot(data){
-  buildBoard();bind();setDie($('#d1'),5);setDie($('#d2'),2);drawChart();
+  buildBoard();bind();buildDie($('#d1'));buildDie($('#d2'));setDie($('#d1'),5);setDie($('#d2'),2);drawChart();
   window.claude?.hot?.snapshot?.(()=>({game:LAST}));
-  if(data&&data.game&&data.game.players){resume(data.game);return}
+  if(data&&data.game&&data.game.players&&data.game.pr&&data.game.pr.length===40&&data.game.set&&SPD[data.game.set.speed]){resume(data.game);return}
   SAVED=loadLocal();draw();openSetup();
 }
-window.TK={newGame,get S(){return S},act,get UI(){return UI}};
+window.TK={newGame,get S(){return S},act,get UI(){return UI},meme};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

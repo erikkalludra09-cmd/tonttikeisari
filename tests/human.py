@@ -21,9 +21,9 @@ async def main():
         # start via setup UI: 2 humans + 2 bots
         await pg.select_option('#pt1','')
         await pg.fill('#pn1','Liisa')
-        await pg.select_option('#oSpd','nopea')
+        await pg.select_option('#oSpd','fast')
         await pg.click('#go')
-        await pg.evaluate("()=>{TK.S.set.speed='testi'}")
+        await pg.evaluate("()=>{TK.S.set.speed='test'}")
         counts={}
         for step in range(2500):
             await pg.wait_for_timeout(25)
